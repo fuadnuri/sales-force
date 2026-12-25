@@ -11,7 +11,7 @@ export const siteConfig = {
   description:
     "Explore residential apartments and commercial properties for sale and rent from Temer Properties in Addis Ababa, Ethiopia.",
   /** `src` is an image under public/; while empty, a text mark built from the initials is shown. */
-  logo: { src: "" as string, width: 0, height: 0, initials: "TP", subtitle: "PROPERTIES" },
+  logo: { src: "/images/logo.png" as string, width: 166, height: 192, initials: "TP", subtitle: "PROPERTIES" },
   /** Short call-center number; leave empty to hide it. */
   hotline: "6033" as string,
   social: [

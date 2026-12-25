@@ -15,6 +15,7 @@ export const organizationSchema = (profile: CompanyProfile) => ({
   name: profile.name,
   url: siteUrl(),
   image: absoluteUrl("/og"),
+  ...(siteConfig.logo.src ? { logo: absoluteUrl(siteConfig.logo.src) } : {}),
   telephone: profile.phone,
   ...(profile.email ? { email: profile.email } : {}),
   address: {
