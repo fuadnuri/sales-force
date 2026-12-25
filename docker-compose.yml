@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-temer_properties}
+      POSTGRES_USER: ${PGUSER:-temer_app}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
+    ports:
+      - "127.0.0.1:${PGPORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  web:
+    build:
+      context: .
+    ports:
+      - "4173:3000"
+    environment:
+      NODE_ENV: production
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: ${PGDATABASE:-temer_properties}
+      PGUSER: ${PGUSER:-temer_app}
+      PGPASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
+      PAYLOAD_DATABASE: ${PAYLOAD_DATABASE:-temer_payload}
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:-}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:4173}
+      PAYLOAD_UPLOAD_DIR: /app/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - property_uploads:/app/data/uploads
+
+volumes:
+  postgres_data:
+  property_uploads:

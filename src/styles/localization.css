@@ -1,0 +1,23 @@
+[hidden] { display: none !important; }
+
+html[lang="am"] body,
+html[lang="am"] button,
+html[lang="am"] input,
+html[lang="am"] select,
+html[lang="am"] textarea,
+html[lang="am"] h1,
+html[lang="am"] h2,
+html[lang="am"] h3 {
+  font-family: var(--font-sans);
+}
+
+html[lang="am"] h1,
+html[lang="am"] h2,
+html[lang="am"] h3,
+html[lang="am"] .button,
+html[lang="am"] .property-card-content,
+html[lang="am"] .filter-chip,
+html[lang="am"] .preference-toggle span {
+  line-height: 1.55;
+}
+

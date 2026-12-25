@@ -1,0 +1,35 @@
+.catalog-section { width: min(var(--page-width), calc(100% - 48px)); margin: 0 auto; padding: 34px 0 85px; }
+.catalog-topline { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 17px; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+.catalog-topline p { margin: 0; color: var(--forest); font-family: var(--serif); font-size: 17px; }
+.catalog-topline span { color: var(--muted); font-size: 10px; }
+.catalog-layout { display: grid; grid-template-columns: 255px minmax(0,1fr); align-items: start; gap: 30px; }
+.filter-panel { padding: 21px; border: 1px solid var(--line); background: var(--white); }
+.filter-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 17px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.filter-heading h2 { margin: 0; color: var(--forest); font-size: 20px; }
+.filter-heading > span { color: var(--copper); font-family: var(--serif); font-size: 25px; }
+.filter-panel form { display: flex; flex-direction: column; gap: 14px; }
+.filter-panel label, .filter-field { display: flex; flex-direction: column; gap: 6px; color: var(--color-text-secondary); font-size: 10px; font-weight: 600; }
+.filter-panel input, .filter-panel select, .contact-form input, .contact-form select, .contact-form textarea, .viewing-form input, .viewing-form select, .viewing-form textarea { width: 100%; min-height: 42px; padding: 9px 10px; border: 1px solid var(--color-border); border-radius: 0; background: var(--color-surface-card); color: var(--ink); font-size: 11px; }
+.filter-panel input::placeholder, .contact-form input::placeholder, .contact-form textarea::placeholder, .viewing-form input::placeholder, .viewing-form textarea::placeholder { color: var(--text-subtle); }
+.filter-panel input:focus, .filter-panel select:focus, .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus, .viewing-form input:focus, .viewing-form select:focus, .viewing-form textarea:focus { border-color: var(--copper); outline: 0; box-shadow: 0 0 0 2px color-mix(in srgb, var(--action-focus) 15%, transparent); }
+.range-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.filter-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 4px; }
+.filter-actions .button { width: 100%; min-height: 43px; }
+.reset-button { padding: 5px; border: 0; background: none; color: var(--text-secondary); font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.catalog-results { min-width: 0; }
+.results-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 17px; }
+.results-heading h2 { margin: 0; color: var(--forest); font-family: "Avenir Next", Avenir, sans-serif; font-size: 12px; font-weight: 700; }
+.results-heading .eyebrow { margin-bottom: 4px; }
+.results-heading > label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 9px; }
+.results-heading select { min-height: 35px; padding: 5px 8px; border: 1px solid var(--line); background: var(--white); color: var(--ink); font-size: 10px; }
+.catalog-results .property-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.catalog-results .property-card-image { height: 192px; }
+.catalog-results .property-card-content { padding: 14px 15px; }
+.catalog-results .property-card-content h3 { min-height: auto; font-size: 18px; }
+.catalog-results .property-price { font-size: 18px; }
+.empty-state { grid-column: 1/-1; padding: 64px 20px; border: 1px dashed var(--border-subtle); background: color-mix(in srgb, var(--bg-elevated) 70%, transparent); text-align: center; }
+.empty-state > span { color: var(--copper); font-family: var(--serif); font-size: 36px; }
+.empty-state h3 { margin: 6px 0; color: var(--forest); font-size: 25px; }
+.empty-state p { margin-bottom: 17px; color: var(--muted); font-size: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+

@@ -1,0 +1,102 @@
+.payload-dashboard {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.payload-dashboard__hero {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  color: var(--theme-elevation-0);
+  background: var(--theme-elevation-1000);
+  border-radius: 0.75rem;
+}
+
+.payload-dashboard__eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--theme-elevation-300);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.payload-dashboard__hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.payload-dashboard__hero > p:last-child {
+  max-width: 42rem;
+  margin: 0.75rem 0 0;
+  color: var(--theme-elevation-300);
+}
+
+.payload-dashboard__stats,
+.payload-dashboard__links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.payload-dashboard__stat,
+.payload-dashboard__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 7rem;
+  padding: 1.25rem;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 0.6rem;
+  background: var(--theme-elevation-0);
+}
+
+.payload-dashboard__stat span,
+.payload-dashboard__link > span:last-child {
+  color: var(--theme-elevation-600);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.payload-dashboard__stat strong {
+  color: var(--theme-elevation-1000);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.payload-dashboard__section {
+  margin-top: 2.5rem;
+}
+
+.payload-dashboard__section-heading h2 {
+  margin: 0;
+}
+
+.payload-dashboard__section-heading p {
+  margin: 0.4rem 0 0;
+  color: var(--theme-elevation-600);
+}
+
+.payload-dashboard__link {
+  min-height: 8rem;
+  text-decoration: none;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.payload-dashboard__link:hover {
+  transform: translateY(-2px);
+  border-color: var(--theme-elevation-600);
+}
+
+.payload-dashboard__link-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+}
+
+@media (max-width: 40rem) {
+  .payload-dashboard {
+    padding: 1rem;
+  }
+}

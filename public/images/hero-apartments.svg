@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#8ca7a1"/>
+      <stop offset=".58" stop-color="#d5d4c4"/>
+      <stop offset="1" stop-color="#b9b9a2"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="1" y2="1">
+      <stop stop-color="#f0ece1"/>
+      <stop offset="1" stop-color="#c5c6b8"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#6f9890"/>
+      <stop offset="1" stop-color="#243f49"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2="0" y2="1">
+      <stop stop-color="#182e39" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#182e39" stop-opacity=".35"/>
+    </linearGradient>
+    <pattern id="windows" width="112" height="102" patternUnits="userSpaceOnUse">
+      <rect x="17" y="12" width="76" height="68" fill="url(#glass)"/>
+      <path d="M55 12v68M17 47h76" fill="none" stroke="#e8e4d9" stroke-width="6"/>
+      <path d="M10 84h90v8H10z" fill="#c88952"/>
+      <path d="M12 92v10m86-10v10" fill="none" stroke="#6b6d63" stroke-width="3"/>
+    </pattern>
+    <pattern id="balconyWindows" width="150" height="110" patternUnits="userSpaceOnUse">
+      <rect x="17" y="13" width="116" height="62" fill="url(#glass)"/>
+      <path d="M74 13v62M17 45h116" fill="none" stroke="#e6e1d4" stroke-width="5"/>
+      <path d="M8 80h134v7H8zm8 7v17m118-17v17" fill="none" stroke="#6d756e" stroke-width="3"/>
+      <path d="M8 81v-8h134v8" fill="#d4945e"/>
+    </pattern>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1270" cy="145" r="95" fill="#f3d9ae" opacity=".34"/>
+  <path d="M0 400 112 325h106v58l140-92h101v91l112-129h174v130l117-93h109v75l133-115h161v126l111-81h124v111l100-56v550H0Z" fill="#81968b" opacity=".44"/>
+  <path d="M0 526c213-73 386-48 558 11s372 68 566-15 332-68 476-16v394H0Z" fill="#85927d"/>
+  <path d="M0 727c225-58 414-41 626 22s395 54 576-2 264-64 398-31v184H0Z" fill="#65765f"/>
+  <ellipse cx="806" cy="800" rx="695" ry="76" fill="#20333a" opacity=".27" filter="url(#softShadow)"/>
+  <path d="M105 244 350 142h482v676H105Z" fill="url(#wall)"/>
+  <path d="M105 244 350 142v31L105 277Z" fill="#bcb8a8"/>
+  <path d="M145 274h626v498H145Z" fill="url(#balconyWindows)"/>
+  <path d="M135 272h648v18H135zm0 109h648v17H135zm0 109h648v17H135zm0 109h648v17H135zm0 109h648v17H135z" fill="#d1c9b7"/>
+  <path d="M775 203 1036 85h468v733H775Z" fill="url(#wall)"/>
+  <path d="m775 203 261-118v29L775 232Z" fill="#b8b5a7"/>
+  <path d="M813 228h621v544H813Z" fill="url(#windows)"/>
+  <path d="M802 226h644v18H802zm0 102h644v14H802zm0 102h644v14H802zm0 102h644v14H802zm0 102h644v14H802z" fill="#d2c8b3"/>
+  <path d="M755 227h26v591h-26zM1418 227h28v591h-28z" fill="#ece7da"/>
+  <path d="M100 814h1400v26H100z" fill="#d8cfbd"/>
+  <path d="M0 844c217-37 399-28 608 6s480 28 992-13v63H0Z" fill="url(#shadow)"/>
+  <g fill="#385a49">
+    <circle cx="53" cy="641" r="66"/><circle cx="103" cy="599" r="61"/><circle cx="136" cy="656" r="57"/>
+    <circle cx="1496" cy="614" r="74"/><circle cx="1448" cy="662" r="61"/><circle cx="1533" cy="674" r="58"/>
+  </g>
+  <g fill="#7c8e69">
+    <circle cx="80" cy="625" r="32"/><circle cx="1490" cy="593" r="37"/>
+  </g>
+  <g fill="#6b5940">
+    <path d="M94 648h17v192H94zM1480 643h17v197h-17z"/>
+  </g>
+  <rect width="1600" height="900" fill="#152839" opacity=".12"/>
+</svg>
