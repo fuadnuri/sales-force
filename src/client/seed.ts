@@ -7,11 +7,11 @@ export const companyProfile = {
   foundedInEC: "2010 EC",
   completedProjects: 10,
   deliveredUnits: 350,
-  phone: "+251 974 001 616",
-  whatsapp: "251974001616",
-  email: null,
+  phone: "+251 975 666 699",
+  whatsapp: "251975666699",
+  email: "info@temerproperties.com",
   officeAddress: "Woldemaryam Building, Sarbet to Kera Road, Addis Ababa",
-  website: "https://temerpropertieset.com/",
+  website: "https://temerproperties.com/",
 };
 
 export const companyProfileAm = {
