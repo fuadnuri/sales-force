@@ -13,6 +13,12 @@ import { SalespersonProfile } from "./src/globals/SalespersonProfile.ts";
 import { SiteContent } from "./src/globals/SiteContent.ts";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
+const secret = process.env.PAYLOAD_SECRET || process.env.SESSION_SECRET;
+
+// `next build` runs without secrets; a running production server must have one.
+if (!secret && process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") {
+  throw new Error("Set PAYLOAD_SECRET or SESSION_SECRET before starting in production.");
+}
 
 export default buildConfig({
   admin: {
@@ -37,10 +43,7 @@ export default buildConfig({
     defaultLocale: "en",
     fallback: true,
   },
-  secret:
-    process.env.PAYLOAD_SECRET ||
-    process.env.SESSION_SECRET ||
-    "local-payload-secret-replace-before-deployment",
+  secret: secret || "local-development-only-secret",
   db: postgresAdapter({
     pool: {
       host: process.env.PGHOST || "127.0.0.1",

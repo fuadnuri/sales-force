@@ -10,8 +10,8 @@
     "prebuild": "payload generate:importmap",
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
-    "db:migrate": "node scripts/migrate.mjs",
-    "db:seed": "node --experimental-strip-types scripts/seed-payload.mjs",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "db:seed": "node --env-file-if-exists=.env --experimental-strip-types scripts/seed-payload.mjs",
     "payload:types": "payload generate:types"
   },
   "dependencies": {

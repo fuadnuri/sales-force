@@ -7,6 +7,23 @@ import { Pool } from "pg";
 
 if (existsSync(".env")) process.loadEnvFile?.(".env");
 
+// The CMS keeps its tables in a second database, which Postgres does not create for us.
+async function ensureCmsDatabase() {
+  const name = process.env.PAYLOAD_DATABASE || `${process.env.PGDATABASE || "temer_properties"}_payload`;
+  const admin = new Pool();
+  try {
+    const existing = await admin.query("SELECT 1 FROM pg_database WHERE datname = $1", [name]);
+    if (!existing.rowCount) {
+      await admin.query(`CREATE DATABASE "${name.replaceAll('"', '""')}"`);
+      console.info(`Created database ${name}`);
+    }
+  } finally {
+    await admin.end();
+  }
+}
+
+await ensureCmsDatabase();
+
 const pool = new Pool();
 const migrationsDirectory = join(dirname(fileURLToPath(import.meta.url)), "..", "migrations");
 const client = await pool.connect();

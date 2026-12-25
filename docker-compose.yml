@@ -35,8 +35,7 @@ services:
       db:
         condition: service_healthy
     volumes:
-      - property_uploads:/app/data/uploads
+      - ./data/uploads:/app/data/uploads
 
 volumes:
   postgres_data:
-  property_uploads:

@@ -1,9 +1,10 @@
+import path from "node:path";
 import type { CollectionConfig } from "payload";
 
 export const Media: CollectionConfig = {
   slug: "media",
   upload: {
-    staticDir: process.env.PAYLOAD_UPLOAD_DIR || "/app/data/uploads",
+    staticDir: process.env.PAYLOAD_UPLOAD_DIR || path.resolve("data/uploads"),
     imageSizes: [
       { name: "thumbnail", width: 400, height: 300, fit: "cover" },
       { name: "card", width: 900, height: 675, fit: "cover" },

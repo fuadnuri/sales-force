@@ -96,6 +96,7 @@ async function findProperty(value: string, locale: Language) {
     locale,
     fallbackLocale: "en",
     depth: 1,
+    disableErrors: true,
   });
 }
 

@@ -9,7 +9,9 @@ export const Leads: CollectionConfig = {
     listSearchableFields: ["fullName", "phone", "email", "refCode"],
   },
   access: {
-    create: () => true,
+    // Public submissions go through /api/leads and /api/listing-reports, which validate
+    // input and use the local API. The CMS REST API stays closed to anonymous writes.
+    create: ({ req }) => Boolean(req.user),
     read: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => Boolean(req.user),
