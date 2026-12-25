@@ -234,6 +234,20 @@ export const en = {
   rentLabel: "For Rent",
   bookTour: "Book a tour",
   hotline: "Hotline",
+  ourProjects: "Our Projects",
+  deliveredProjects: "Delivered Projects",
+  viewProject: "View project",
+  statusInProgress: "In Progress",
+  statusDelivered: "Delivered",
+  statusUpcoming: "Upcoming",
+  nothingYet: "Nothing is published here yet. Call us for the latest information.",
+  watchTitle: "Watch our videos to know us better",
+  watchCta: "Watch on YouTube",
+  whyTitle: "Why You Choose Us",
+  whoWeAre: "Who We Are",
+  missionTitle: "Our Mission",
+  valuesHeading: "Our Values",
+  visionTitle: "Our Vision",
 };
 
 export type UiStrings = typeof en;

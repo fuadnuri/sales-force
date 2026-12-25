@@ -24,7 +24,9 @@ const payload = await getPayload({ config });
 // properties.json carries English plus optional Amharic fields.
 const hasAmharic = siteConfig.locales.some((locale) => locale.code === "am");
 const legacyPool = new Pool();
+// Data from the pre-CMS app is only imported on request, so it cannot override a new client's settings.
 const legacyTableExists = async (table) => {
+  if (!process.env.LEGACY_IMPORT) return false;
   const result = await legacyPool.query("SELECT to_regclass($1) AS table_name", [`public.${table}`]);
   return Boolean(result.rows[0]?.table_name);
 };
@@ -237,7 +239,7 @@ async function seedGlobals(contentBlocks) {
         biography: text(profileBlock?.body_en, companyProfile.biography),
         phone: text(profileMetadata.phone, companyProfile.phone),
         whatsapp: text(profileMetadata.whatsapp, companyProfile.whatsapp),
-        email: typeof profileMetadata.email === "string" ? profileMetadata.email : undefined,
+        email: typeof profileMetadata.email === "string" ? profileMetadata.email : companyProfile.email || undefined,
         officeAddress: text(profileMetadata.officeAddress, companyProfile.officeAddress),
         website: text(profileMetadata.website, companyProfile.website),
         foundedInEC: text(profileMetadata.foundedInEC, companyProfile.foundedInEC),

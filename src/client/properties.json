@@ -1,169 +1,11 @@
 [
   {
-    "id": "temer-aware-legacy",
-    "referenceNumber": null,
-    "title": "Aware Legacy / አዋሬ 2 ሳይት",
-    "titleAm": "Aware Legacy / አዋሬ 2 ሳይት",
-    "description": "Two-bedroom residential apartment project. The published listing describes 105 m² units, flexible payment options, private parking, lifts, backup power, CCTV and a shared rooftop terrace.",
-    "descriptionAm": "Two-bedroom residential apartment project. The published listing describes 105 m² units, flexible payment options, private parking, lifts, backup power, CCTV and a shared rooftop terrace.",
-    "category": "sale",
-    "type": "apartment",
-    "status": "available",
-    "priceETB": null,
-    "location": {
-      "city": "Addis Ababa",
-      "subCity": null,
-      "neighborhood": "Aware"
-    },
-    "specs": {
-      "sizeSqm": 105,
-      "bedrooms": 2,
-      "bathrooms": 2
-    },
-    "amenities": [
-      "Private parking",
-      "Elevator",
-      "Backup generator",
-      "CCTV security",
-      "Shared rooftop terrace",
-      "Gym",
-      "Storage rooms",
-      "Emergency exit",
-      "Waste disposal system",
-      "Underground water supply"
-    ],
-    "images": [
-      "/images/exterior.svg",
-      "/images/living.svg",
-      "/images/plan.svg"
-    ],
-    "featured": true,
-    "verified": false,
-    "publishedAt": null,
-    "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
-  },
-  {
-    "id": "temer-convention-center-c",
-    "referenceNumber": null,
-    "title": "Convention Center / ኮንቬሽን ሴንተር C",
-    "titleAm": "Convention Center / ኮንቬሽን ሴንተር C",
-    "description": "Three-bedroom apartment project listed for the CMC area. The official catalog shows 143 sq ft and two bathrooms, but the unit label may conflict with the project's stated metric unit conventions; ask the company to confirm.",
-    "descriptionAm": "Three-bedroom apartment project listed for the CMC area. The official catalog reports 143 m² and two bathrooms; ask the company for current price and further specifications.",
-    "category": "sale",
-    "type": "apartment",
-    "status": "available",
-    "priceETB": null,
-    "location": {
-      "city": "Addis Ababa",
-      "subCity": null,
-      "neighborhood": "CMC"
-    },
-    "specs": {
-      "sizeSqm": null,
-      "bedrooms": 3,
-      "bathrooms": 2
-    },
-    "sourceAreaLabel": "143 sq ft",
-    "amenities": [],
-    "images": [
-      "/images/exterior.svg",
-      "/images/living.svg",
-      "/images/plan.svg"
-    ],
-    "featured": true,
-    "verified": false,
-    "publishedAt": null,
-    "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
-  },
-  {
-    "id": "temer-ayat-lomyad",
-    "referenceNumber": null,
-    "title": "Ayat / አያት Lomyad Site",
-    "titleAm": "Ayat / አያት Lomyad Site",
-    "description": "Three-bedroom apartments in Ayat Lomyad. The company describes the project as 90% complete and lists unit sizes from 121 to 137 m², flexible payment plans, a swimming pool, jogging track, parking, lifts and other shared amenities.",
-    "descriptionAm": "Three-bedroom apartments in Ayat Lomyad. The company describes the project as 90% complete and lists unit sizes from 121 to 137 m², flexible payment plans, a swimming pool, jogging track, parking, lifts and other shared amenities.",
-    "category": "sale",
-    "type": "apartment",
-    "status": "available",
-    "priceETB": null,
-    "location": {
-      "city": "Addis Ababa",
-      "subCity": null,
-      "neighborhood": "Ayat"
-    },
-    "specs": {
-      "sizeSqm": 133,
-      "bedrooms": 3,
-      "bathrooms": 2
-    },
-    "amenities": [
-      "Jogging track",
-      "Swimming pool",
-      "Private parking",
-      "Elevator",
-      "Backup generator",
-      "CCTV security",
-      "Rooftop terrace",
-      "Gym",
-      "Storage room",
-      "Emergency exit",
-      "Waste disposal system",
-      "Underground water supply"
-    ],
-    "images": [
-      "/images/exterior.svg",
-      "/images/living.svg",
-      "/images/plan.svg"
-    ],
-    "featured": true,
-    "verified": false,
-    "publishedAt": null,
-    "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
-  },
-  {
-    "id": "temer-mgenagna-diaspora",
-    "referenceNumber": null,
-    "title": "Megenagna / መገናኛ Diaspora Site",
-    "titleAm": "Megenagna / መገናኛ Diaspora Site",
-    "description": "Three-bedroom apartment project in Megenagna. The official catalog shows 145 sq ft and two bathrooms and mentions flexible payment options; confirm the measurement unit with the company.",
-    "descriptionAm": "Three-bedroom apartment project in Megenagna. The official catalog reports 145 m² and two bathrooms and mentions flexible payment options; contact the company for further details.",
-    "category": "sale",
-    "type": "apartment",
-    "status": "available",
-    "priceETB": null,
-    "location": {
-      "city": "Addis Ababa",
-      "subCity": null,
-      "neighborhood": "Megenagna"
-    },
-    "specs": {
-      "sizeSqm": null,
-      "bedrooms": 3,
-      "bathrooms": 2
-    },
-    "sourceAreaLabel": "145 sq ft",
-    "amenities": [],
-    "images": [
-      "/images/exterior.svg",
-      "/images/living.svg",
-      "/images/plan.svg"
-    ],
-    "featured": false,
-    "verified": false,
-    "publishedAt": null,
-    "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
-  },
-  {
-    "id": "temer-sarbet-city-plus",
-    "referenceNumber": null,
-    "title": "Sarbet / ሳርቤት City Plus Site",
-    "titleAm": "Sarbet / ሳርቤት City Plus Site",
-    "description": "Three-bedroom apartment project in Sarbet. The listing shows 157 sq ft for the featured unit and two bathrooms; its description gives apartment sizes in m² but does not confirm this unit's measurement.",
-    "descriptionAm": "Three-bedroom apartment project in Sarbet. The listing shows 157 for the featured unit and two bathrooms; its description gives a range of apartment sizes and flexible payment options.",
+    "id": "sarbet-city-plus-one-bedroom",
+    "referenceNumber": "TEM-001",
+    "title": "Sarbet City Plus – One Bedroom Apartment",
+    "titleAm": "ሳርቤት ሲቲ ፕላስ – ባለ 1 መኝታ",
+    "description": "One-bedroom apartment for sale at Sarbet City Plus in Sarbet, Addis Ababa. The layout is 76 m². Contact us for the price, payment plan and a site visit.",
+    "descriptionAm": "በሳርቤት የሚሸጥ ባለ 1 መኝታ አፓርታማ። ስፋት 76 ሜ²። ለዋጋ፣ ለአከፋፈልና ለጉብኝት ያነጋግሩን።",
     "category": "sale",
     "type": "apartment",
     "status": "available",
@@ -174,119 +16,128 @@
       "neighborhood": "Sarbet"
     },
     "specs": {
-      "sizeSqm": null,
-      "bedrooms": 3,
-      "bathrooms": 2
-    },
-    "sourceAreaLabel": "157 sq ft",
-    "amenities": [
-      "Private parking",
-      "Elevator",
-      "Backup generator",
-      "CCTV security",
-      "Shared rooftop terrace",
-      "Gym",
-      "Storage room",
-      "Emergency exit",
-      "Waste disposal system",
-      "Underground water supply"
-    ],
-    "images": [
-      "/images/exterior.svg",
-      "/images/living.svg",
-      "/images/plan.svg"
-    ],
-    "featured": false,
-    "verified": false,
-    "publishedAt": null,
-    "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
-  },
-  {
-    "id": "temer-bulgariya-pan-africa",
-    "referenceNumber": null,
-    "title": "Bulgariya / ቡልጋሪያ Pan Africa Site",
-    "titleAm": "Bulgariya / ቡልጋሪያ Pan Africa Site",
-    "description": "One-bedroom apartment listing in the Bulgariya Pan Africa project. The featured unit is listed as 68 m² with one bathroom; the company describes installment options and shared building amenities.",
-    "descriptionAm": "One-bedroom apartment listing in the Bulgariya Pan Africa project. The featured unit is listed as 68 m² with one bathroom; the company describes installment options and shared building amenities.",
-    "category": "sale",
-    "type": "apartment",
-    "status": "available",
-    "priceETB": null,
-    "location": {
-      "city": "Addis Ababa",
-      "subCity": null,
-      "neighborhood": "Bulgariya"
-    },
-    "specs": {
-      "sizeSqm": 68,
+      "sizeSqm": 76,
       "bedrooms": 1,
       "bathrooms": 1
     },
-    "amenities": [
-      "Private parking",
-      "Elevators",
-      "Backup generator",
-      "CCTV security",
-      "Rooftop terrace",
-      "Gym",
-      "Storage rooms",
-      "Emergency exits",
-      "Waste disposal system",
-      "Underground water supply"
-    ],
-    "images": [
-      "/images/exterior.svg",
-      "/images/living.svg",
-      "/images/plan.svg"
-    ],
-    "featured": false,
-    "verified": false,
-    "publishedAt": null,
-    "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
-  },
-  {
-    "id": "temer-garment-square",
-    "referenceNumber": null,
-    "title": "Garment / ጋርመንት Square Site",
-    "titleAm": "Garment / ጋርመንት Square Site",
-    "description": "Apartment project at Garment Square, opposite African CDC. The official catalog shows 139 sq ft with three bedrooms and two bathrooms; confirm the measurement unit with the company.",
-    "descriptionAm": "Apartment project at Garment Square, opposite African CDC. The official catalog lists a 139 m² unit with three bedrooms and two bathrooms.",
-    "category": "sale",
-    "type": "apartment",
-    "status": "available",
-    "priceETB": null,
-    "location": {
-      "city": "Addis Ababa",
-      "subCity": null,
-      "neighborhood": "Garment"
-    },
-    "specs": {
-      "sizeSqm": null,
-      "bedrooms": 3,
-      "bathrooms": 2
-    },
-    "sourceAreaLabel": "139 sq ft",
     "amenities": [],
     "images": [
       "/images/exterior.svg",
       "/images/living.svg",
       "/images/plan.svg"
     ],
-    "featured": false,
+    "featured": true,
     "verified": false,
     "publishedAt": null,
     "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
+    "sourceUrl": "https://temerproperties.com/apartment-for-sale/sarbet-city-plus-one-bedroom-apartment/"
   },
   {
-    "id": "temer-aware-4killo-palace",
-    "referenceNumber": null,
-    "title": "Aware / አዋሬ 4Killo Palace Site",
-    "titleAm": "Aware / አዋሬ 4Killo Palace Site",
-    "description": "Three-bedroom apartment project in Aware. The published listing describes a 151 m² unit, flexible payment options, a swimming pool, jogging track, parking, lifts and shared building amenities.",
-    "descriptionAm": "Three-bedroom apartment project in Aware. The published listing describes a 151 m² unit, flexible payment options, a swimming pool, jogging track, parking, lifts and shared building amenities.",
+    "id": "sarbet-city-plus-two-bedroom",
+    "referenceNumber": "TEM-002",
+    "title": "Sarbet City Plus – Two Bedroom Apartment",
+    "titleAm": "ሳርቤት ሲቲ ፕላስ – ባለ 2 መኝታ",
+    "description": "Two-bedroom apartment for sale at Sarbet City Plus in Sarbet, Addis Ababa. Unit sizes run from 99 to 100 m². Contact us for the price, payment plan and a site visit.",
+    "descriptionAm": "በሳርቤት የሚሸጥ ባለ 2 መኝታ አፓርታማ። ስፋት 100 ሜ²። ለዋጋ፣ ለአከፋፈልና ለጉብኝት ያነጋግሩን።",
+    "category": "sale",
+    "type": "apartment",
+    "status": "available",
+    "priceETB": null,
+    "location": {
+      "city": "Addis Ababa",
+      "subCity": null,
+      "neighborhood": "Sarbet"
+    },
+    "specs": {
+      "sizeSqm": 100,
+      "bedrooms": 2,
+      "bathrooms": 2
+    },
+    "amenities": [],
+    "images": [
+      "/images/exterior.svg",
+      "/images/living.svg",
+      "/images/plan.svg"
+    ],
+    "featured": true,
+    "verified": false,
+    "publishedAt": null,
+    "updatedAt": null,
+    "sourceUrl": "https://temerproperties.com/apartment-for-sale/sarbet-city-plus-two-bedroom/"
+  },
+  {
+    "id": "sarbet-city-plus-three-bedroom",
+    "referenceNumber": "TEM-003",
+    "title": "Sarbet City Plus – Three Bedroom Apartment",
+    "titleAm": "ሳርቤት ሲቲ ፕላስ – ባለ 3 መኝታ",
+    "description": "Three-bedroom apartment for sale at Sarbet City Plus in Sarbet, Addis Ababa. Unit sizes run from 136 to 151 m². Contact us for the price, payment plan and a site visit.",
+    "descriptionAm": "በሳርቤት የሚሸጥ ባለ 3 መኝታ አፓርታማ። ስፋት 151 ሜ²። ለዋጋ፣ ለአከፋፈልና ለጉብኝት ያነጋግሩን።",
+    "category": "sale",
+    "type": "apartment",
+    "status": "available",
+    "priceETB": null,
+    "location": {
+      "city": "Addis Ababa",
+      "subCity": null,
+      "neighborhood": "Sarbet"
+    },
+    "specs": {
+      "sizeSqm": 151,
+      "bedrooms": 3,
+      "bathrooms": 2
+    },
+    "amenities": [],
+    "images": [
+      "/images/exterior.svg",
+      "/images/living.svg",
+      "/images/plan.svg"
+    ],
+    "featured": true,
+    "verified": false,
+    "publishedAt": null,
+    "updatedAt": null,
+    "sourceUrl": "https://temerproperties.com/apartment-for-sale/sarbet-city-plus-three-bedroom-apartment/"
+  },
+  {
+    "id": "sarbet-blue-point-three-bedroom",
+    "referenceNumber": "TEM-004",
+    "title": "Sarbet Blue Point – Three Bedroom Apartment",
+    "titleAm": "ሳርቤት ብሉ ፖይንት – ባለ 3 መኝታ",
+    "description": "Three-bedroom apartment for sale at Sarbet Blue Point in Sarbet, Addis Ababa. The unit is 145 m². Contact us for the price, payment plan and a site visit.",
+    "descriptionAm": "በሳርቤት የሚሸጥ ባለ 3 መኝታ አፓርታማ። ስፋት 145 ሜ²። ለዋጋ፣ ለአከፋፈልና ለጉብኝት ያነጋግሩን።",
+    "category": "sale",
+    "type": "apartment",
+    "status": "available",
+    "priceETB": null,
+    "location": {
+      "city": "Addis Ababa",
+      "subCity": null,
+      "neighborhood": "Sarbet"
+    },
+    "specs": {
+      "sizeSqm": 145,
+      "bedrooms": 3,
+      "bathrooms": 2
+    },
+    "amenities": [],
+    "images": [
+      "/images/exterior.svg",
+      "/images/living.svg",
+      "/images/plan.svg"
+    ],
+    "featured": true,
+    "verified": false,
+    "publishedAt": null,
+    "updatedAt": null,
+    "sourceUrl": "https://temerproperties.com/apartment-for-sale/sarbet-blue-point-three-bedroom-apartment/"
+  },
+  {
+    "id": "aware-three-bedroom",
+    "referenceNumber": "TEM-005",
+    "title": "Aware – Three Bedroom Apartment",
+    "titleAm": "አዋሬ – ባለ 3 መኝታ",
+    "description": "Three-bedroom apartment for sale at Aware in Aware, Addis Ababa. The unit is 145 m². Contact us for the price, payment plan and a site visit.",
+    "descriptionAm": "በአዋሬ የሚሸጥ ባለ 3 መኝታ አፓርታማ። ስፋት 145 ሜ²። ለዋጋ፣ ለአከፋፈልና ለጉብኝት ያነጋግሩን።",
     "category": "sale",
     "type": "apartment",
     "status": "available",
@@ -297,92 +148,41 @@
       "neighborhood": "Aware"
     },
     "specs": {
-      "sizeSqm": 151,
+      "sizeSqm": 145,
       "bedrooms": 3,
       "bathrooms": 2
     },
-    "amenities": [
-      "Running track",
-      "Swimming pool",
-      "Private parking",
-      "Elevators",
-      "Backup generator",
-      "CCTV security",
-      "Rooftop terrace",
-      "Gym",
-      "Storage rooms",
-      "Emergency exits",
-      "Waste disposal system",
-      "Underground water supply"
-    ],
+    "amenities": [],
     "images": [
       "/images/exterior.svg",
       "/images/living.svg",
       "/images/plan.svg"
     ],
-    "featured": false,
+    "featured": true,
     "verified": false,
     "publishedAt": null,
     "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
+    "sourceUrl": "https://temerproperties.com/apartment-for-sale/aware-three-bedroom-apartment/"
   },
   {
-    "id": "temer-ayat-49",
-    "referenceNumber": null,
-    "title": "Ayat 49 / አያት 49 Site",
-    "titleAm": "Ayat 49 / አያት 49 Site",
-    "description": "Three-bedroom apartment project listed as over 90% complete. The site gives a 146 m² unit and a published price of ETB 110,000 per m², with installment and cash-discount options.",
-    "descriptionAm": "Three-bedroom apartment project listed as over 90% complete. The site gives a 146 m² unit and a published price of ETB 110,000 per m², with installment and cash-discount options.",
+    "id": "aware-one-bedroom",
+    "referenceNumber": "TEM-006",
+    "title": "Aware – One Bedroom Apartment",
+    "titleAm": "አዋሬ – ባለ 1 መኝታ",
+    "description": "One-bedroom apartment for sale at Aware in Aware, Addis Ababa. The unit is 80 m². Contact us for the price, payment plan and a site visit.",
+    "descriptionAm": "በአዋሬ የሚሸጥ ባለ 1 መኝታ አፓርታማ። ስፋት 80 ሜ²። ለዋጋ፣ ለአከፋፈልና ለጉብኝት ያነጋግሩን።",
     "category": "sale",
     "type": "apartment",
     "status": "available",
     "priceETB": null,
-    "pricePerSqmETB": 110000,
     "location": {
       "city": "Addis Ababa",
       "subCity": null,
-      "neighborhood": "Ayat 49"
+      "neighborhood": "Aware"
     },
     "specs": {
-      "sizeSqm": 146,
-      "bedrooms": 3,
-      "bathrooms": 2
-    },
-    "amenities": [],
-    "images": [
-      "/images/exterior.svg",
-      "/images/living.svg",
-      "/images/plan.svg"
-    ],
-    "featured": false,
-    "verified": false,
-    "publishedAt": null,
-    "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
-  },
-  {
-    "id": "temer-piassa-adwa-square",
-    "referenceNumber": null,
-    "title": "Piassa / ፒያሳ Adwa Square Site",
-    "titleAm": "Piassa / ፒያሳ Adwa Square Site",
-    "description": "Commercial shops in a G+5 mall in Piassa. The published size is 20 m²; prices vary by shop and floor from ETB 4,080,000 to ETB 8,000,000, with different down-payment amounts.",
-    "descriptionAm": "Commercial shops in a G+5 mall in Piassa. The published size is 20 m²; prices vary by shop and floor from ETB 4,080,000 to ETB 8,000,000, with different down-payment amounts.",
-    "category": "sale",
-    "type": "commercial",
-    "status": "available",
-    "priceETB": null,
-    "priceRangeETB": {
-      "min": 4080000,
-      "max": 8000000
-    },
-    "location": {
-      "city": "Addis Ababa",
-      "subCity": null,
-      "neighborhood": "Piassa"
-    },
-    "specs": {
-      "sizeSqm": 20,
-      "bedrooms": 0,
+      "sizeSqm": 80,
+      "bedrooms": 1,
       "bathrooms": 0
     },
     "amenities": [],
@@ -391,77 +191,10 @@
       "/images/living.svg",
       "/images/plan.svg"
     ],
-    "featured": false,
+    "featured": true,
     "verified": false,
     "publishedAt": null,
     "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
-  },
-  {
-    "id": "temer-bulgariya-shop",
-    "referenceNumber": null,
-    "title": "Bulgariya / ቡልጋሪያ Shop",
-    "titleAm": "Bulgariya / ቡልጋሪያ Shop",
-    "description": "Commercial shop listing in Bulgariya. The source catalog shows an area of 12 sq ft, but does not publish further details; confirm the measurement and availability with the company.",
-    "descriptionAm": "Commercial shop listing in Bulgariya. The source catalog shows an area value of 12, but does not publish further details or a price; confirm the measurement and availability with the company.",
-    "category": "sale",
-    "type": "commercial",
-    "status": "available",
-    "priceETB": null,
-    "location": {
-      "city": "Addis Ababa",
-      "subCity": null,
-      "neighborhood": "Bulgariya"
-    },
-    "specs": {
-      "sizeSqm": null,
-      "bedrooms": 0,
-      "bathrooms": 0
-    },
-    "sourceAreaLabel": "12 sq ft",
-    "amenities": [],
-    "images": [
-      "/images/exterior.svg",
-      "/images/living.svg",
-      "/images/plan.svg"
-    ],
-    "featured": false,
-    "verified": false,
-    "publishedAt": null,
-    "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
-  },
-  {
-    "id": "temer-gelan-condominium-shop",
-    "referenceNumber": null,
-    "title": "Gelan / ገላን Condominium Shop",
-    "titleAm": "Gelan / ገላን Condominium Shop",
-    "description": "Commercial shops in a G+5 mall opposite Al-Nejashi Mosque in Gelan. The company publishes a down payment of ETB 500,000 and financing options, but no total shop price or size.",
-    "descriptionAm": "Commercial shops in a G+5 mall opposite Al-Nejashi Mosque in Gelan. The company publishes a down payment of ETB 500,000 and financing options, but no total shop price or size.",
-    "category": "sale",
-    "type": "commercial",
-    "status": "available",
-    "priceETB": null,
-    "location": {
-      "city": "Gelan",
-      "subCity": null,
-      "neighborhood": "Gelan"
-    },
-    "specs": {
-      "sizeSqm": null,
-      "bedrooms": 0,
-      "bathrooms": 0
-    },
-    "amenities": [],
-    "images": [
-      "/images/exterior.svg",
-      "/images/living.svg",
-      "/images/plan.svg"
-    ],
-    "featured": false,
-    "verified": false,
-    "publishedAt": null,
-    "updatedAt": null,
-    "sourceUrl": "https://temerpropertieset.com/projects/"
+    "sourceUrl": "https://temerproperties.com/apartment-for-sale/aware-one-bedroom-apartment-3/"
   }
 ]

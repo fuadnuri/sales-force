@@ -54,7 +54,7 @@ export function PropertyCard({
         </p>
         <div className="property-facts" aria-label={t.propertySpecs}>
           <span><span className="fact-icon" aria-hidden="true">⌂</span>{property.specs.bedrooms || t.notApplicable} {t.bedrooms.toLowerCase()}</span>
-          <span><span className="fact-icon" aria-hidden="true">◉</span>{property.specs.bathrooms || t.notApplicable} {t.bathrooms.toLowerCase()}</span>
+          {property.specs.bathrooms > 0 && <span><span className="fact-icon" aria-hidden="true">◉</span>{property.specs.bathrooms} {t.bathrooms.toLowerCase()}</span>}
           <span><span className="fact-icon" aria-hidden="true">↔</span>{size}</span>
         </div>
         <div className="card-actions">

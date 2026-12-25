@@ -6,6 +6,9 @@ A multilingual, search-friendly real estate site built with Next.js, Payload CMS
 
 Everything client-specific lives in `src/client/`:
 
+The header menu is `menu.ts`, the project portfolio `projects.ts`, and the News, Blog, team and jobs pages `pages.ts`. A page with no entries stays out of search engines.
+
+
 | File | What to change |
 | --- | --- |
 | `config.ts` | Name, tagline, description, logo text, languages, currency, price bands, theme colors, images |

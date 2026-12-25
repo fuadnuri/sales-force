@@ -3,37 +3,48 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { dictionary, localeInfo, locales, type Language } from "@/i18n";
+import { siteConfig } from "@/client/config";
+import { menu, type MenuItem } from "@/client/menu";
 import { Brand } from "@/components/layout/Brand";
-import { localizedPath } from "@/features/site/paths";
+import { phoneHref, localizedPath } from "@/features/site/paths";
+import { dictionary, localeInfo, locales, type Language } from "@/i18n";
 
-type HeaderLink = { href: string; label: string; active: boolean };
-
-export function SiteHeader({ locale }: { locale: Language }) {
+export function SiteHeader({ locale, phone }: { locale: Language; phone: string }) {
   const t = dictionary(locale);
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const link = (path: string, label: string, also: string[] = []): HeaderLink => ({
-    href: localizedPath(locale, path),
-    label,
-    active: [path, ...also].some((candidate) => pathname === localizedPath(locale, candidate)),
-  });
-  const links = [
-    link("", t.home),
-    link("search", t.projects),
-    link("sale", t.saleLabel),
-    link("rent", t.rentLabel),
-    link("about", t.about, ["salesperson"]),
-    link("contact", t.contact),
-  ];
+  const isHome = pathname === localizedPath(locale);
   const currentSuffix = pathname.replace(/^\/[^/]+/, "");
+  const label = (item: MenuItem) => item.label[locale] ?? item.label.en;
+  const close = () => {
+    setMenuOpen(false);
+    // Dropdowns stay open while focused, so drop focus after choosing.
+    (document.activeElement as HTMLElement | null)?.blur();
+  };
+
+  const renderItems = (items: MenuItem[]) =>
+    items.map((item) => (
+      <li key={item.label.en}>
+        {item.path !== undefined ? (
+          <Link
+            href={localizedPath(locale, item.path)}
+            aria-current={pathname === localizedPath(locale, item.path) ? "page" : undefined}
+            onClick={close}
+          >
+            {label(item)}
+          </Link>
+        ) : (
+          <>
+            <button type="button" aria-haspopup="true">{label(item)}<span aria-hidden="true">▾</span></button>
+            <ul>{renderItems(item.children ?? [])}</ul>
+          </>
+        )}
+      </li>
+    ));
 
   return (
-    <header className="site-header">
+    <header className={`site-header${isHome ? " over-hero" : ""}`}>
       <div className="nav-wrap">
-        <Link className="brand" href={localizedPath(locale)} aria-label={`${t.brand} — ${t.home}`} onClick={() => setMenuOpen(false)}>
-          <Brand name={t.brand} />
-        </Link>
         <button
           className="menu-button"
           type="button"
@@ -45,31 +56,29 @@ export function SiteHeader({ locale }: { locale: Language }) {
           <span /><span /><span />
         </button>
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} id="mainNav" aria-label={t.mainNavigation}>
-          {links.map(({ href, label, active }) => (
-            <Link
-              key={href}
-              className={active ? "active" : ""}
-              href={href}
-              aria-current={active ? "page" : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {label}
-            </Link>
-          ))}
+          <ul>{renderItems(menu)}</ul>
         </nav>
-        {locales.filter((other) => other !== locale).map((other) => (
-          // A full page load, so the server renders <html lang> for the new language.
-          <a
-            key={other}
-            className="language-button"
-            href={localizedPath(other, currentSuffix)}
-            hrefLang={localeInfo(other).hreflang}
-            lang={other}
-            aria-label={`${t.language}: ${localeInfo(other).label}`}
-          >
-            {localeInfo(other).switchLabel}
-          </a>
-        ))}
+        <Link className="brand" href={localizedPath(locale)} aria-label={`${t.brand} — ${t.home}`} onClick={close}>
+          <Brand name={t.brand} />
+        </Link>
+        <div className="header-contacts">
+          <Link className="header-contact-link" href={localizedPath(locale, "contact")}>✉ {t.contact}</Link>
+          {siteConfig.hotline && <a className="header-hotline" href={phoneHref(siteConfig.hotline)}>✆ {siteConfig.hotline}</a>}
+          <a className="header-phone" href={phoneHref(phone)}>✆ {phone.replace(/\s/g, "")}</a>
+          {locales.filter((other) => other !== locale).map((other) => (
+            // A full page load, so the server renders <html lang> for the new language.
+            <a
+              key={other}
+              className="language-button"
+              href={localizedPath(other, currentSuffix)}
+              hrefLang={localeInfo(other).hreflang}
+              lang={other}
+              aria-label={`${t.language}: ${localeInfo(other).label}`}
+            >
+              {localeInfo(other).switchLabel}
+            </a>
+          ))}
+        </div>
       </div>
     </header>
   );

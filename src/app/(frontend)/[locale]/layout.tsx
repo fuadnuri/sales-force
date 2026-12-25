@@ -41,7 +41,7 @@ export default async function LocaleLayout({
         <style>{themeCss}</style>
         <JsonLd data={organizationSchema(companyProfile)} />
         <a className="skip-link" href="#main-content">{dictionary(locale).skipToContent}</a>
-        <SiteHeader locale={locale} />
+        <SiteHeader locale={locale} phone={companyProfile.phone} />
         <main id="main-content">{children}</main>
         <SiteFooter locale={locale} companyProfile={companyProfile} />
         <CookieConsent locale={locale} />

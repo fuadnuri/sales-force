@@ -1,20 +1,19 @@
-import Link from "next/link";
-import { dictionary, type Language } from "@/i18n";
-import { siteConfig } from "@/client/config";
-import { localizedPath } from "@/features/site/paths";
-import { AdvisorStrip } from "@/components/shared/AdvisorStrip";
+import { projects } from "@/client/projects";
 import { PageBanner } from "@/components/shared/PageBanner";
-import type { CompanyProfile } from "@/features/content/types";
-import type { PageContent } from "@/features/content/types";
+import type { CompanyProfile, PageContent } from "@/features/content/types";
+import { ProjectGrid } from "@/features/projects/ProjectGrid";
+import { dictionary, type Language } from "@/i18n";
 
 export function AboutPage({
   locale,
   companyProfile,
   content,
+  faqs,
 }: {
   locale: Language;
   companyProfile: CompanyProfile;
   content: PageContent;
+  faqs: { question: string; answer: string }[];
 }) {
   const t = dictionary(locale);
   return (
@@ -26,29 +25,38 @@ export function AboutPage({
         description={content.body}
         breadcrumbs={[{ label: t.home, path: "" }, { label: t.about }]}
       />
-      <section className="about-story section">
-        <div className="story-image"><img src={siteConfig.images.about} alt={t.ethiopianHomes} loading="lazy" /><span>{t.groundedInAddis}</span></div>
-        <div className="story-copy">
-          <p className="eyebrow">{t.howWeWork}</p>
-          <h2>{t.storyTitle}</h2>
-          <p>{t.storyText}</p>
-          <p>{t.storyTextTwo}</p>
-          <Link className="button button-primary" href={localizedPath(locale, "salesperson")}>{t.meetAdvisor}<span aria-hidden="true">↗</span></Link>
+      <section className="section why-section">
+        <h2 className="section-title">{t.whoWeAre}</h2>
+        <div className="why-grid">
+          <article><h3>{t.missionTitle}</h3><p>{t.missionText}</p></article>
+          <article><h3>{t.valuesHeading}</h3><p>{t.valuesText}</p></article>
+          <article><h3>{t.visionTitle}</h3><p>{t.visionText}</p></article>
+        </div>
+        <div className="profile-stats">
+          <div><strong>{companyProfile.foundedInEC}</strong><span>{t.founded}</span></div>
+          <div><strong>{companyProfile.completedProjects}<sup>+</sup></strong><span>{t.projectsCompleted}</span></div>
+          <div><strong>{companyProfile.deliveredUnits}<sup>+</sup></strong><span>{t.apartmentsDelivered}</span></div>
         </div>
       </section>
-      <section className="values-section">
-        <div className="values-heading"><p className="eyebrow">{t.whatMatters}</p><h2>{t.valuesTitle}</h2></div>
-        <div className="values-grid">
-          <article><span>01</span><h3>{t.clearAdvice}</h3><p>{t.clearAdviceText}</p></article>
-          <article><span>02</span><h3>{t.localPerspective}</h3><p>{t.localPerspectiveText}</p></article>
-          <article><span>03</span><h3>{t.peopleFirst}</h3><p>{t.peopleFirstText}</p></article>
-        </div>
-      </section>
-      <AdvisorStrip locale={locale} companyProfile={companyProfile} />
-      <section className="contact-cta">
-        <p className="eyebrow eyebrow-light">{t.startAConversation}</p>
-        <h2>{t.readyToMove}</h2>
-        <Link className="button button-primary" href={localizedPath(locale, "contact")}>{t.contactUs}<span aria-hidden="true">↗</span></Link>
+      {faqs.length > 0 && (
+        <section className="faq-section section">
+          <div className="faq-heading">
+            <p className="eyebrow">{t.faqEyebrow}</p>
+            <h2>{t.faqTitle}</h2>
+          </div>
+          <div className="faq-list">
+            {faqs.map((faq) => (
+              <details className="faq-item" key={faq.question}>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+      <section className="section">
+        <h2 className="section-title">{t.deliveredProjects}</h2>
+        <ProjectGrid locale={locale} items={projects.filter((project) => project.status === "delivered")} />
       </section>
     </>
   );
