@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { ApiInputError, boundedString, readJsonObject, validPhone } from "@/lib/api-input";
-import { hasTrustedOrigin } from "@/lib/request-security";
-import { getPropertyBySlugOrId } from "@/lib/property-repository";
+import { ApiInputError, boundedString, readJsonObject, validPhone } from "@/features/inquiries/api-input";
+import { hasTrustedOrigin } from "@/features/inquiries/request-security";
+import { getPropertyBySlugOrId } from "@/features/properties/repository";
 import { getPayloadClient } from "@/lib/payload";
-import type { Language } from "@/i18n";
+import { isLanguage } from "@/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   try {
     const body = await readJsonObject(request);
     const locale = body.locale;
-    if (locale !== "en" && locale !== "am") throw new ApiInputError("A valid language is required.");
+    if (!isLanguage(locale)) throw new ApiInputError("A valid language is required.");
     const propertyId = boundedString(body.propertyId, "Property", 1, 120);
     const fullName = boundedString(body.fullName, "Name", 2, 120);
     const phone = validPhone(body.phone);
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       collection: "listing-reports",
       data: {
         property: Number(property.id),
-        propertyTitle: locale === "am" ? property.titleAm : property.title,
+        propertyTitle: property.title,
         refCode: property.referenceNumber || "UNLISTED",
         fullName,
         phone,

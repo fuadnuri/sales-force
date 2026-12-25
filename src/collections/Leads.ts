@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { siteConfig } from "../client/config.ts";
 
 export const Leads: CollectionConfig = {
   slug: "leads",
@@ -29,7 +30,7 @@ export const Leads: CollectionConfig = {
     { name: "propertyTitle", type: "text", required: true },
     { name: "refCode", type: "text", required: true },
     { name: "message", type: "textarea" },
-    { name: "locale", type: "select", required: true, options: [{ label: "English", value: "en" }, { label: "አማርኛ", value: "am" }] },
+    { name: "locale", type: "select", required: true, options: siteConfig.locales.map(({ code, label }) => ({ label, value: code })) },
     {
       name: "status",
       type: "select",

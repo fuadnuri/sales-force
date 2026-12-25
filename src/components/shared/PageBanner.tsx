@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { dictionary, type Language } from "@/i18n";
-import { localizedPath } from "@/lib/site";
+import { localizedPath } from "@/features/site/paths";
 
 interface Breadcrumb {
   label: string;

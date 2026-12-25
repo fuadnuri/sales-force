@@ -1,7 +1,7 @@
 import { dictionary, type Language } from "@/i18n";
 import { PageBanner } from "@/components/shared/PageBanner";
-import { ReportForm } from "@/components/forms/DemoForms";
-import type { Property } from "@/types";
+import { ReportForm } from "@/features/inquiries/ReportForm";
+import type { Property } from "@/features/properties/types";
 
 export function ReportPage({ locale, properties }: { locale: Language; properties: Property[] }) {
   const t = dictionary(locale);

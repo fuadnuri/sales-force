@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Language } from "@/i18n";
+import { siteConfig } from "@/client/config";
+import { dictionary, type Language } from "@/i18n";
 
 type ConsentChoice = "accepted" | "rejected";
-const consentCookie = "temer_cookie_consent";
+const consentCookie = `${siteConfig.id}_cookie_consent`;
 
 export function CookieConsent({ locale }: { locale: Language }) {
   const [visible, setVisible] = useState(false);
-  const amharic = locale === "am";
+  const t = dictionary(locale);
 
   useEffect(() => {
     const current = document.cookie.split("; ").find((cookie) => cookie.startsWith(`${consentCookie}=`));
@@ -23,16 +24,14 @@ export function CookieConsent({ locale }: { locale: Language }) {
 
   if (!visible) return null;
   return (
-    <aside className="cookie-consent" aria-label={amharic ? "የኩኪ ምርጫ" : "Cookie preferences"}>
+    <aside className="cookie-consent" aria-label={t.cookieRegion}>
       <div>
-        <strong>{amharic ? "የኩኪ ምርጫዎ" : "Your cookie choice"}</strong>
-        <p>{amharic
-          ? "የቋንቋ ምርጫዎን ለማስታወስ አስፈላጊ የመጀመሪያ ወገን ኩኪዎችን ብቻ እንጠቀማለን። የማስታወቂያ መከታተያ አይጠቀምም።"
-          : "We only use necessary first-party cookies for your preferences and sign-in. No advertising or analytics trackers are used."}</p>
+        <strong>{t.cookieTitle}</strong>
+        <p>{t.cookieText}</p>
       </div>
       <div className="cookie-consent-actions">
-        <button type="button" className="button button-outline" onClick={() => choose("rejected")}>{amharic ? "አስፈላጊ ብቻ" : "Necessary only"}</button>
-        <button type="button" className="button button-primary" onClick={() => choose("accepted")}>{amharic ? "ተቀበል" : "Accept"}</button>
+        <button type="button" className="button button-outline" onClick={() => choose("rejected")}>{t.cookieReject}</button>
+        <button type="button" className="button button-primary" onClick={() => choose("accepted")}>{t.cookieAccept}</button>
       </div>
     </aside>
   );

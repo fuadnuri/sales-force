@@ -1,10 +1,20 @@
+import type { Metadata } from "next";
 import { ReportPage } from "@/components/pages/ReportPage";
-import { listProperties } from "@/lib/property-repository";
-import { requireLanguage } from "@/lib/server-locale";
+import { listProperties } from "@/features/properties/repository";
+import { pageMetadata } from "@/features/seo/metadata";
+import { requireLanguage } from "@/features/site/locale";
+import { dictionary } from "@/i18n";
 
-export default async function ReportRoute({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  const language = requireLanguage(locale);
-  const properties = await listProperties(language);
-  return <ReportPage locale={language} properties={properties} />;
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = requireLanguage((await params).locale);
+  const t = dictionary(locale);
+  return pageMetadata({ locale, path: "report", title: t.reportTitle, description: t.reportIntro });
+}
+
+export default async function ReportRoute({ params }: Props) {
+  const locale = requireLanguage((await params).locale);
+  const properties = await listProperties(locale);
+  return <ReportPage locale={locale} properties={properties} />;
 }

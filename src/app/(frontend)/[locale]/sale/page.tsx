@@ -1,17 +1,29 @@
-import { Catalog } from "@/components/catalog/Catalog";
+import type { Metadata } from "next";
 import { PageBanner } from "@/components/shared/PageBanner";
+import { Catalog } from "@/features/catalog/Catalog";
+import { getCompanyProfile } from "@/features/content/repository";
+import { listProperties } from "@/features/properties/repository";
+import { JsonLd } from "@/features/seo/JsonLd";
+import { itemListSchema } from "@/features/seo/jsonld";
+import { pageMetadata } from "@/features/seo/metadata";
+import { requireLanguage } from "@/features/site/locale";
 import { dictionary } from "@/i18n";
-import { listProperties } from "@/lib/property-repository";
-import { getCompanyProfile } from "@/lib/content-repository";
-import { requireLanguage } from "@/lib/server-locale";
 
-export default async function SalePage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale: localeParam } = await params;
-  const locale = requireLanguage(localeParam);
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = requireLanguage((await params).locale);
+  const t = dictionary(locale);
+  return pageMetadata({ locale, path: "sale", title: t.sale, description: t.catalogIntro });
+}
+
+export default async function SaleRoute({ params }: Props) {
+  const locale = requireLanguage((await params).locale);
   const t = dictionary(locale);
   const [properties, companyProfile] = await Promise.all([listProperties(locale), getCompanyProfile(locale)]);
   return (
     <>
+      <JsonLd data={itemListSchema(locale, properties.filter((property) => property.category === "sale"))} />
       <PageBanner
         locale={locale}
         eyebrow={t.propertyCollection}

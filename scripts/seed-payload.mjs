@@ -2,11 +2,12 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import properties from "../src/data/properties.json" with { type: "json" };
+import properties from "../src/client/properties.json" with { type: "json" };
 import { Pool } from "pg";
 import { getPayload } from "payload";
 import config from "../payload.config.ts";
-import { companyProfile } from "../src/data/seed.ts";
+import { siteConfig } from "../src/client/config.ts";
+import { companyProfile, companyProfileAm, siteContent } from "../src/client/seed.ts";
 
 if (existsSync(".env")) process.loadEnvFile?.(".env");
 
@@ -20,6 +21,8 @@ if (!adminPassword || Buffer.byteLength(adminPassword) < 12) {
 }
 
 const payload = await getPayload({ config });
+// properties.json carries English plus optional Amharic fields.
+const hasAmharic = siteConfig.locales.some((locale) => locale.code === "am");
 const legacyPool = new Pool();
 const legacyTableExists = async (table) => {
   const result = await legacyPool.query("SELECT to_regclass($1) AS table_name", [`public.${table}`]);
@@ -105,7 +108,7 @@ function propertyData(source, legacy, gallery, index) {
     areaSqm: nullableNumber(legacy?.size_sqm) ?? source.specs.sizeSqm,
   };
   const category = legacy?.category || source.category;
-  const refCode = legacy?.reference_number || source.referenceNumber || `TEM-${String(index + 1).padStart(3, "0")}`;
+  const refCode = legacy?.reference_number || source.referenceNumber || `${siteConfig.referencePrefix}-${String(index + 1).padStart(3, "0")}`;
   const slug = legacy?.slug || source.id.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   return {
@@ -196,7 +199,7 @@ async function seedProperties() {
       },
     });
 
-    if (!existing.docs[0]) {
+    if (hasAmharic && !existing.docs[0]) {
       await payload.update({
         collection: "properties",
         id: property.id,
@@ -242,54 +245,39 @@ async function seedGlobals(contentBlocks) {
         deliveredUnits: Number(profileMetadata.deliveredUnits ?? companyProfile.deliveredUnits),
       },
     });
-    await payload.updateGlobal({
-      slug: "salesperson-profile",
-      locale: "am",
-      data: {
-        name: text(profileBlock?.title_am, companyProfile.nameAm || companyProfile.name),
-        title: text(profileMetadata.titleAm, companyProfile.titleAm || companyProfile.title),
-        biography: text(profileBlock?.body_am, companyProfile.biographyAm || companyProfile.biography),
-        officeAddress: companyProfile.officeAddress,
-      },
-    });
+    if (hasAmharic) {
+      await payload.updateGlobal({
+        slug: "salesperson-profile",
+        locale: "am",
+        data: {
+          name: text(profileBlock?.title_am, companyProfileAm.name),
+          title: text(profileMetadata.titleAm, companyProfileAm.title),
+          biography: text(profileBlock?.body_am, companyProfileAm.biography),
+          officeAddress: companyProfile.officeAddress,
+        },
+      });
+    }
   }
 
   const homeBlock = contentBlocks.get("page.home");
   const aboutBlock = contentBlocks.get("page.about");
   const existingContent = await payload.findGlobal({ slug: "site-content", locale: "en" });
   if (!existingContent.homeTitle) {
-    await payload.updateGlobal({
-      slug: "site-content",
-      locale: "en",
-      data: {
-        homeTitle: text(homeBlock?.title_en, "Find a place that feels like home"),
-        homeCopy: text(homeBlock?.body_en, "Explore properties listed by Temer Properties across Addis Ababa."),
-        aboutTitle: text(aboutBlock?.title_en, "Thoughtful guidance for your next move"),
-        aboutCopy: text(aboutBlock?.body_en, "A local property team helping people make confident decisions in Addis Ababa."),
-        faqs: [
-          { question: "Can I arrange a property viewing?", answer: "Yes. Send a viewing request from a listing and our team will contact you." },
-          { question: "Are the listed prices current?", answer: "Prices and availability can change. Contact our team to confirm the latest details." },
-        ],
-        privacyPolicy: "We use the details you provide only to respond to property inquiries and reports. This local demonstration site does not use advertising trackers.",
-        termsOfUse: "Property details are provided for demonstration and should be confirmed with the sales team before making a decision.",
-      },
-    });
-    await payload.updateGlobal({
-      slug: "site-content",
-      locale: "am",
-      data: {
-        homeTitle: "እንደ ቤት የሚሰማዎትን ቦታ ያግኙ",
-        homeCopy: "በአዲስ አበባ የTemer Properties ንብረቶችን ያስሱ።",
-        aboutTitle: "ለቀጣይ እርምጃዎ ጥንቃቄ የተሞላበት መመሪያ",
-        aboutCopy: "በአዲስ አበባ በእርጋታ የንብረት ውሳኔ እንዲያደርጉ የሚረዳ የአካባቢ ቡድን።",
-        faqs: [
-          { question: "የንብረት ጉብኝት ማዘጋጀት እችላለሁ?", answer: "አዎ። ከንብረቱ ገጽ የጉብኝት ጥያቄ ይላኩ፤ ቡድናችን ያነጋግርዎታል።" },
-          { question: "የተዘረዘሩት ዋጋዎች ወቅታዊ ናቸው?", answer: "ዋጋና ተገኝነት ሊቀየሩ ይችላሉ። የቅርብ ጊዜ መረጃ ለማረጋገጥ ቡድናችንን ያነጋግሩ።" },
-        ],
-        privacyPolicy: "ለንብረት ጥያቄዎችዎና ሪፖርቶችዎ ምላሽ ለመስጠት የሚያቀርቡትን መረጃ ብቻ እንጠቀማለን። ይህ የሙከራ ድረ-ገጽ የማስታወቂያ መከታተያ አይጠቀምም።",
-        termsOfUse: "የንብረት መረጃዎች ለማሳያ የቀረቡ ናቸው፤ ውሳኔ ከመውሰድዎ በፊት ከሽያጭ ቡድኑ ጋር ያረጋግጡ።",
-      },
-    });
+    for (const locale of siteConfig.locales.map((item) => item.code)) {
+      const legacy = (block, column) => block?.[`${column}_${locale}`];
+      const defaults = siteContent[locale];
+      await payload.updateGlobal({
+        slug: "site-content",
+        locale,
+        data: {
+          ...defaults,
+          homeTitle: text(legacy(homeBlock, "title"), defaults.homeTitle),
+          homeCopy: text(legacy(homeBlock, "body"), defaults.homeCopy),
+          aboutTitle: text(legacy(aboutBlock, "title"), defaults.aboutTitle),
+          aboutCopy: text(legacy(aboutBlock, "body"), defaults.aboutCopy),
+        },
+      });
+    }
   }
 }
 

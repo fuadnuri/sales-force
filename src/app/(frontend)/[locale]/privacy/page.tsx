@@ -1,10 +1,20 @@
+import type { Metadata } from "next";
 import { LegalPage } from "@/components/pages/LegalPage";
-import { requireLanguage } from "@/lib/server-locale";
-import { getLegalContent } from "@/lib/content-repository";
+import { getLegalContent } from "@/features/content/repository";
+import { pageMetadata } from "@/features/seo/metadata";
+import { requireLanguage } from "@/features/site/locale";
+import { dictionary } from "@/i18n";
 
-export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  const language = requireLanguage(locale);
-  const content = await getLegalContent(language, "privacy");
-  return <LegalPage locale={language} kind="privacy" content={content} />;
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = requireLanguage((await params).locale);
+  const t = dictionary(locale);
+  return pageMetadata({ locale, path: "privacy", title: t.privacy, description: t.legalIntro });
+}
+
+export default async function PrivacyRoute({ params }: Props) {
+  const locale = requireLanguage((await params).locale);
+  const content = await getLegalContent(locale, "privacy");
+  return <LegalPage locale={locale} kind="privacy" content={content} />;
 }

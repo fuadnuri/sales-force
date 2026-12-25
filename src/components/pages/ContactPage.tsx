@@ -1,12 +1,13 @@
 import { dictionary, type Language } from "@/i18n";
+import { phoneHref, whatsappHref } from "@/features/site/paths";
 import { PageBanner } from "@/components/shared/PageBanner";
-import { ContactForm } from "@/components/forms/DemoForms";
-import type { CompanyProfile } from "@/types";
+import { ContactForm } from "@/features/inquiries/ContactForm";
+import type { CompanyProfile } from "@/features/content/types";
 
 export function ContactPage({ locale, companyProfile }: { locale: Language; companyProfile: CompanyProfile }) {
   const t = dictionary(locale);
-  const phoneLink = `tel:${companyProfile.phone.replace(/[^\d+]/g, "")}`;
-  const whatsappLink = `https://wa.me/${companyProfile.whatsapp}`;
+  const phoneLink = phoneHref(companyProfile.phone);
+  const whatsappLink = whatsappHref(companyProfile.whatsapp);
   return (
     <>
       <PageBanner

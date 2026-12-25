@@ -1,36 +1,50 @@
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { LocaleDocument } from "@/components/layout/LocaleDocument";
+import "../../global.css";
+import "@/styles/index.css";
+import { siteConfig } from "@/client/config";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { requireLanguage } from "@/lib/server-locale";
-import { getCompanyProfile } from "@/lib/content-repository";
-import { CookieConsent } from "@/components/layout/CookieConsent";
+import { getCompanyProfile } from "@/features/content/repository";
+import { JsonLd } from "@/features/seo/JsonLd";
+import { organizationSchema } from "@/features/seo/jsonld";
+import { siteUrl } from "@/features/seo/metadata";
+import { requireLanguage } from "@/features/site/locale";
+import { themeCss } from "@/features/site/theme";
+import { dictionary } from "@/i18n";
 
-export const dynamicParams = false;
 export const dynamic = "force-dynamic";
 
-export function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "am" }];
+export function generateMetadata(): Metadata {
+  return {
+    metadataBase: new URL(siteUrl()),
+    title: { default: `${siteConfig.name} | ${siteConfig.tagline}`, template: `%s | ${siteConfig.name}` },
+    description: siteConfig.description,
+    applicationName: siteConfig.name,
+  };
 }
+
+export const viewport: Viewport = { themeColor: siteConfig.theme.primary };
 
 export default async function LocaleLayout({
   children,
   params,
-}: Readonly<{
-  children: ReactNode;
-  params: Promise<{ locale: string }>;
-}>) {
-  const { locale: localeParam } = await params;
-  const locale = requireLanguage(localeParam);
+}: Readonly<{ children: ReactNode; params: Promise<{ locale: string }> }>) {
+  const locale = requireLanguage((await params).locale);
   const companyProfile = await getCompanyProfile(locale);
 
   return (
-    <LocaleDocument locale={locale}>
-      <a className="skip-link" href="#main-content">{locale === "am" ? "ወደ ዋናው ይዘት ይሂዱ" : "Skip to content"}</a>
-      <SiteHeader locale={locale} />
-      <main id="main-content">{children}</main>
-      <SiteFooter locale={locale} companyProfile={companyProfile} />
-      <CookieConsent locale={locale} />
-    </LocaleDocument>
+    <html lang={locale}>
+      <body>
+        <style>{themeCss}</style>
+        <JsonLd data={organizationSchema(companyProfile)} />
+        <a className="skip-link" href="#main-content">{dictionary(locale).skipToContent}</a>
+        <SiteHeader locale={locale} />
+        <main id="main-content">{children}</main>
+        <SiteFooter locale={locale} companyProfile={companyProfile} />
+        <CookieConsent locale={locale} />
+      </body>
+    </html>
   );
 }

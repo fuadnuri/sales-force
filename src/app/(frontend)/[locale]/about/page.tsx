@@ -1,14 +1,20 @@
+import type { Metadata } from "next";
 import { AboutPage } from "@/components/pages/AboutPage";
-import { requireLanguage } from "@/lib/server-locale";
-import { getCompanyProfile, getContentBlock } from "@/lib/content-repository";
+import { getCompanyProfile, getPageContent } from "@/features/content/repository";
+import { pageMetadata } from "@/features/seo/metadata";
+import { requireLanguage } from "@/features/site/locale";
+import { dictionary } from "@/i18n";
 
-export default async function AboutRoute({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  const language = requireLanguage(locale);
-  const [companyProfile, content] = await Promise.all([
-    getCompanyProfile(language),
-    getContentBlock("page.about", language),
-  ]);
-  if (!content) throw new Error("About page content is missing; run `npm run db:seed`.");
-  return <AboutPage locale={language} companyProfile={companyProfile} content={content} />;
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = requireLanguage((await params).locale);
+  const content = await getPageContent("about", locale);
+  return pageMetadata({ locale, path: "about", title: dictionary(locale).about, description: content.body });
+}
+
+export default async function AboutRoute({ params }: Props) {
+  const locale = requireLanguage((await params).locale);
+  const [companyProfile, content] = await Promise.all([getCompanyProfile(locale), getPageContent("about", locale)]);
+  return <AboutPage locale={locale} companyProfile={companyProfile} content={content} />;
 }

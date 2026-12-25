@@ -1,4 +1,5 @@
 :root {
+  --brand-highlight: var(--action-whatsapp);
   --color-brand-primary: var(--brand-primary);
   --color-brand-strong: var(--brand-primary-hover);
   --color-brand-soft: var(--brand-secondary);

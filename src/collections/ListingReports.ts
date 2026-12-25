@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { siteConfig } from "../client/config.ts";
 
 export const ListingReports: CollectionConfig = {
   slug: "listing-reports",
@@ -25,7 +26,7 @@ export const ListingReports: CollectionConfig = {
     { name: "phone", type: "text", required: true },
     { name: "issue", type: "text", required: true },
     { name: "details", type: "textarea", required: true },
-    { name: "locale", type: "select", options: [{ label: "English", value: "en" }, { label: "አማርኛ", value: "am" }] },
+    { name: "locale", type: "select", options: siteConfig.locales.map(({ code, label }) => ({ label, value: code })) },
     { name: "status", type: "select", required: true, defaultValue: "new", options: [{ label: "New", value: "new" }, { label: "Under review", value: "under_review" }, { label: "Resolved", value: "resolved" }, { label: "Dismissed", value: "dismissed" }] },
   ],
 };

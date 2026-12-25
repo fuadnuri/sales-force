@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { dictionary, type Language } from "@/i18n";
-import { localizedPath } from "@/lib/site";
+import { siteConfig } from "@/client/config";
+import { localizedPath } from "@/features/site/paths";
 import { AdvisorStrip } from "@/components/shared/AdvisorStrip";
 import { PageBanner } from "@/components/shared/PageBanner";
-import type { CompanyProfile } from "@/types";
+import type { CompanyProfile } from "@/features/content/types";
+import type { PageContent } from "@/features/content/types";
 
 export function AboutPage({
   locale,
@@ -12,7 +14,7 @@ export function AboutPage({
 }: {
   locale: Language;
   companyProfile: CompanyProfile;
-  content: { title_en: string; title_am: string; body_en: string; body_am: string };
+  content: PageContent;
 }) {
   const t = dictionary(locale);
   return (
@@ -20,12 +22,12 @@ export function AboutPage({
       <PageBanner
         locale={locale}
         eyebrow={t.ourStory}
-        title={locale === "am" ? content.title_am : content.title_en}
-        description={locale === "am" ? content.body_am : content.body_en}
+        title={content.title}
+        description={content.body}
         breadcrumbs={[{ label: t.home, path: "" }, { label: t.about }]}
       />
       <section className="about-story section">
-        <div className="story-image"><img src="/images/exterior.svg" alt={t.ethiopianHomes} loading="lazy" /><span>{t.groundedInAddis}</span></div>
+        <div className="story-image"><img src={siteConfig.images.about} alt={t.ethiopianHomes} loading="lazy" /><span>{t.groundedInAddis}</span></div>
         <div className="story-copy">
           <p className="eyebrow">{t.howWeWork}</p>
           <h2>{t.storyTitle}</h2>

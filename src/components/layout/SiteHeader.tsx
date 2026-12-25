@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { dictionary, type Language } from "@/i18n";
-import { localizedPath } from "@/lib/site";
+import { siteConfig } from "@/client/config";
+import { dictionary, localeInfo, locales, type Language } from "@/i18n";
+import { localizedPath } from "@/features/site/paths";
 
 type HeaderLink = { href: string; label: string; active: boolean; report?: boolean };
 
@@ -32,8 +33,7 @@ export function SiteHeader({ locale }: { locale: Language }) {
     { href: localizedPath(locale, "report"), label: t.report, active: pathname === localizedPath(locale, "report"), report: true },
   ];
   const links = isHome ? homepageLinks : allLinks;
-  const alternateLocale: Language = locale === "en" ? "am" : "en";
-  const currentSuffix = pathname.replace(/^\/(en|am)/, "");
+  const currentSuffix = pathname.replace(/^\/[^/]+/, "");
 
   return (
     <header className={`site-header${isHome ? " site-header-home" : ""}`}>
@@ -47,9 +47,9 @@ export function SiteHeader({ locale }: { locale: Language }) {
               </svg>
             </span>
           ) : (
-            <span className="brand-mark" aria-hidden="true"><span>T</span>P</span>
+            <span className="brand-mark" aria-hidden="true">{siteConfig.logo.initials}</span>
           )}
-          <span className="brand-name">{isHome ? "Temer" : t.brand}<small>{isHome ? "PROPERTIES" : "REAL ESTATE"}</small></span>
+          <span className="brand-name">{isHome ? siteConfig.shortName : t.brand}<small>{siteConfig.logo.subtitle}</small></span>
         </Link>
         <button
           className="menu-button"
@@ -74,13 +74,19 @@ export function SiteHeader({ locale }: { locale: Language }) {
             </Link>
           ))}
         </nav>
-        <Link
-          className="language-button"
-          href={localizedPath(alternateLocale, currentSuffix)}
-          aria-label={t.language}
-        >
-          {locale === "en" ? "አማ" : "EN"}
-        </Link>
+        {locales.filter((other) => other !== locale).map((other) => (
+          // A full page load, so the server renders <html lang> for the new language.
+          <a
+            key={other}
+            className="language-button"
+            href={localizedPath(other, currentSuffix)}
+            hrefLang={localeInfo(other).hreflang}
+            lang={other}
+            aria-label={`${t.language}: ${localeInfo(other).label}`}
+          >
+            {localeInfo(other).switchLabel}
+          </a>
+        ))}
       </div>
     </header>
   );

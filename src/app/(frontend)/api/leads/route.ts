@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
-import { ApiInputError, boundedString, optionalEmail, readJsonObject, safeUtmValue, validPhone } from "@/lib/api-input";
-import { getPropertyBySlugOrId } from "@/lib/property-repository";
+import { ApiInputError, boundedString, optionalEmail, readJsonObject, safeUtmValue, validPhone } from "@/features/inquiries/api-input";
+import { getPropertyBySlugOrId } from "@/features/properties/repository";
 import { getPayloadClient } from "@/lib/payload";
-import { hasTrustedOrigin } from "@/lib/request-security";
-import type { Language } from "@/i18n";
+import { hasTrustedOrigin } from "@/features/inquiries/request-security";
+import { dictionary, isLanguage, type Language } from "@/i18n";
 
 export const dynamic = "force-dynamic";
 
 function localeValue(value: unknown): Language {
-  if (value !== "en" && value !== "am") throw new ApiInputError("A valid language is required.");
+  if (!isLanguage(value)) throw new ApiInputError("A valid language is required.");
   return value;
 }
 
@@ -60,13 +60,13 @@ export async function POST(request: Request) {
     }
 
     let propertyId: number | undefined;
-    let propertyTitle = locale === "am" ? "አጠቃላይ ጥያቄ" : "General inquiry";
+    let propertyTitle = dictionary(locale).generalInquiry;
     let referenceNumber = "GENERAL";
     if (kind === "viewing") {
       const propertyKey = boundedString(body.propertyId, "Property", 1, 120);
       const property = await getPropertyBySlugOrId(propertyKey, locale);
       if (!property) throw new ApiInputError("The selected property is no longer available.", 422);
-      propertyTitle = locale === "am" ? property.titleAm : property.title;
+      propertyTitle = property.title;
       propertyId = Number(property.id);
       referenceNumber = property.referenceNumber || "UNLISTED";
     } else if (body.propertyId !== undefined && body.propertyId !== null) {

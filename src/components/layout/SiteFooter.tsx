@@ -1,20 +1,21 @@
 import Link from "next/link";
 import { dictionary, type Language } from "@/i18n";
-import { localizedPath } from "@/lib/site";
-import type { CompanyProfile } from "@/types";
+import { siteConfig } from "@/client/config";
+import { localizedPath, phoneHref, whatsappHref } from "@/features/site/paths";
+import type { CompanyProfile } from "@/features/content/types";
 
 export function SiteFooter({ locale, companyProfile }: { locale: Language; companyProfile: CompanyProfile }) {
   const t = dictionary(locale);
-  const phoneLink = `tel:${companyProfile.phone.replace(/[^\d+]/g, "")}`;
-  const whatsappLink = `https://wa.me/${companyProfile.whatsapp}`;
+  const phoneLink = phoneHref(companyProfile.phone);
+  const whatsappLink = whatsappHref(companyProfile.whatsapp);
 
   return (
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-about">
           <Link className="brand footer-brand" href={localizedPath(locale)}>
-            <span className="brand-mark" aria-hidden="true"><span>T</span>P</span>
-            <span className="brand-name">{t.brand}<small>REAL ESTATE</small></span>
+            <span className="brand-mark" aria-hidden="true">{siteConfig.logo.initials}</span>
+            <span className="brand-name">{t.brand}<small>{siteConfig.logo.subtitle}</small></span>
           </Link>
           <p>{t.footerText}</p>
           <a className="footer-contact-link" href={phoneLink}>{companyProfile.phone}</a>
@@ -43,7 +44,7 @@ export function SiteFooter({ locale, companyProfile }: { locale: Language; compa
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} {t.brand}. {t.demoDisclosure}</span>
-        <span>Addis Ababa, Ethiopia <i aria-hidden="true">·</i> ETB</span>
+        <span>{t.office} <i aria-hidden="true">·</i> {siteConfig.currency}</span>
       </div>
     </footer>
   );

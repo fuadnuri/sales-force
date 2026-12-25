@@ -1,10 +1,20 @@
+import type { Metadata } from "next";
 import { ContactPage } from "@/components/pages/ContactPage";
-import { requireLanguage } from "@/lib/server-locale";
-import { getCompanyProfile } from "@/lib/content-repository";
+import { getCompanyProfile } from "@/features/content/repository";
+import { pageMetadata } from "@/features/seo/metadata";
+import { requireLanguage } from "@/features/site/locale";
+import { dictionary } from "@/i18n";
 
-export default async function ContactRoute({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  const language = requireLanguage(locale);
-  const companyProfile = await getCompanyProfile(language);
-  return <ContactPage locale={language} companyProfile={companyProfile} />;
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = requireLanguage((await params).locale);
+  const t = dictionary(locale);
+  return pageMetadata({ locale, path: "contact", title: t.contact, description: t.contactIntro });
+}
+
+export default async function ContactRoute({ params }: Props) {
+  const locale = requireLanguage((await params).locale);
+  const companyProfile = await getCompanyProfile(locale);
+  return <ContactPage locale={locale} companyProfile={companyProfile} />;
 }

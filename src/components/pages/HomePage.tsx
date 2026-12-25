@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { dictionary, type Language } from "@/i18n";
-import { localizedPath } from "@/lib/site";
+import { siteConfig } from "@/client/config";
+import { localizedPath, phoneHref, whatsappHref } from "@/features/site/paths";
 import { AdvisorStrip } from "@/components/shared/AdvisorStrip";
-import { PropertyCard } from "@/components/property/PropertyCard";
-import { SearchForm } from "@/components/catalog/SearchForm";
-import type { CompanyProfile, Property } from "@/types";
+import { PropertyCard } from "@/features/properties/PropertyCard";
+import { SearchForm } from "@/features/catalog/SearchForm";
+import type { CompanyProfile } from "@/features/content/types";
+import type { PageContent } from "@/features/content/types";
+import type { Property } from "@/features/properties/types";
 
 export function HomePage({
   locale,
@@ -16,18 +19,18 @@ export function HomePage({
   locale: Language;
   properties: Property[];
   companyProfile: CompanyProfile;
-  content: { title_en: string; title_am: string; body_en: string; body_am: string };
+  content: PageContent;
   faqs: { question: string; answer: string }[];
 }) {
   const t = dictionary(locale);
   const latest = properties.slice(0, 6);
   const categories = [
-    { title: t.apartments, type: "apartment", image: "/images/living.svg", count: properties.filter((property) => property.type === "apartment").length },
-    { title: t.commercialAndLand, type: "commercial-land", image: "/images/plan.svg", count: properties.filter((property) => ["commercial", "land"].includes(property.type)).length },
-    { title: t.allProperties, type: "all", image: "/images/exterior.svg", count: properties.length },
+    { title: t.apartments, type: "apartment", image: siteConfig.images.apartments, count: properties.filter((property) => property.type === "apartment").length },
+    { title: t.commercialAndLand, type: "commercial-land", image: siteConfig.images.commercial, count: properties.filter((property) => ["commercial", "land"].includes(property.type)).length },
+    { title: t.allProperties, type: "all", image: siteConfig.images.all, count: properties.length },
   ];
-  const phoneLink = `tel:${companyProfile.phone.replace(/[^\d+]/g, "")}`;
-  const whatsappLink = `https://wa.me/${companyProfile.whatsapp}`;
+  const phoneLink = phoneHref(companyProfile.phone);
+  const whatsappLink = whatsappHref(companyProfile.whatsapp);
 
   return (
     <>
@@ -37,8 +40,8 @@ export function HomePage({
           <div className="hero-property-label">
             <div className="hero-copy">
               <p className="eyebrow"><span className="eyebrow-line" />{t.heroEyebrow}</p>
-              <h1>{locale === "am" ? content.title_am : content.title_en}</h1>
-              <p className="hero-description">{locale === "am" ? content.body_am : content.body_en}</p>
+              <h1>{content.title}</h1>
+              <p className="hero-description">{content.body}</p>
               <Link className="hero-secondary-link" href={localizedPath(locale, "sale")}>{t.exploreProperties}<span aria-hidden="true">→</span></Link>
             </div>
             <span className="hero-property-index" aria-hidden="true">01</span>
@@ -77,7 +80,7 @@ export function HomePage({
               href={localizedPath(locale, category.type === "all" ? "sale" : `search?type=${category.type}`)}
               key={category.type}
             >
-              <img src={category.image} alt="" loading="lazy" />
+              <img src={category.image} alt={category.title} loading="lazy" />
               <span className="category-card-shade" />
               <span className="category-card-copy">
                 <span className="category-count">{String(category.count).padStart(2, "0")} {t.listings}</span>
@@ -105,8 +108,8 @@ export function HomePage({
       {faqs.length > 0 && (
         <section className="faq-section section">
           <div className="faq-heading">
-            <p className="eyebrow">{locale === "am" ? "የቤት ግዢ መመሪያ" : "Helpful answers"}</p>
-            <h2>{locale === "am" ? "ተደጋጋሚ ጥያቄዎች" : "Frequently asked questions"}</h2>
+            <p className="eyebrow">{t.faqEyebrow}</p>
+            <h2>{t.faqTitle}</h2>
           </div>
           <div className="faq-list">
             {faqs.map((faq, index) => (

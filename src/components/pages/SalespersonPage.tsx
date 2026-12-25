@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { dictionary, type Language } from "@/i18n";
-import { localizedPath } from "@/lib/site";
+import { localizedPath, phoneHref, whatsappHref } from "@/features/site/paths";
 import { PageBanner } from "@/components/shared/PageBanner";
-import type { CompanyProfile } from "@/types";
+import type { CompanyProfile } from "@/features/content/types";
 
 export function SalespersonPage({ locale, companyProfile }: { locale: Language; companyProfile: CompanyProfile }) {
   const t = dictionary(locale);
   const initials = companyProfile.name.split(" ").map((part) => part[0]).join("");
-  const phoneLink = `tel:${companyProfile.phone.replace(/[^\d+]/g, "")}`;
-  const whatsappLink = `https://wa.me/${companyProfile.whatsapp}`;
+  const phoneLink = phoneHref(companyProfile.phone);
+  const whatsappLink = whatsappHref(companyProfile.whatsapp);
   return (
     <>
       <PageBanner
@@ -21,9 +21,9 @@ export function SalespersonPage({ locale, companyProfile }: { locale: Language; 
       <section className="profile-page section">
         <div className="profile-page-photo"><span>{initials}</span><small>{t.localPropertyExpert}</small></div>
         <div className="profile-page-copy">
-          <p className="eyebrow">{locale === "am" ? companyProfile.titleAm || companyProfile.title : companyProfile.title}</p>
-          <h2>{locale === "am" ? companyProfile.nameAm || companyProfile.name : companyProfile.name}</h2>
-          <p className="profile-lead">{locale === "am" ? companyProfile.biographyAm || companyProfile.biography : companyProfile.biography}</p>
+          <p className="eyebrow">{companyProfile.title}</p>
+          <h2>{companyProfile.name}</h2>
+          <p className="profile-lead">{companyProfile.biography}</p>
           <p>{t.profileDetailText}</p>
           <div className="profile-stats">
             <div><strong>{companyProfile.foundedInEC}</strong><span>{t.founded}</span></div>

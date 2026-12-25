@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { type Language } from "@/i18n";
-import { localizedPath } from "@/lib/site";
+import { localizedPath } from "@/features/site/paths";
 
 export function SectionHeading({
   locale,

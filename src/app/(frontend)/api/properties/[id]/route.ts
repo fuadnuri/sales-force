@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getPropertyBySlugOrId } from "@/lib/property-repository";
+import { getPropertyBySlugOrId } from "@/features/properties/repository";
+import { defaultLocale, isLanguage } from "@/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +10,8 @@ export async function GET(
 ) {
   const { id } = await params;
   try {
-    const locale = request.nextUrl.searchParams.get("locale") === "am" ? "am" : "en";
+    const requested = request.nextUrl.searchParams.get("locale");
+    const locale = isLanguage(requested) ? requested : defaultLocale;
     const property = await getPropertyBySlugOrId(id, locale);
     if (!property) return NextResponse.json({ error: "Property not found." }, { status: 404 });
     return NextResponse.json(property, { headers: { "Cache-Control": "no-store" } });

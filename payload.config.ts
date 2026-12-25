@@ -4,6 +4,7 @@ import { buildConfig } from "payload";
 import sharp from "sharp";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { siteConfig } from "./src/client/config.ts";
 import { Users } from "./src/collections/Users.ts";
 import { Media } from "./src/collections/Media.ts";
 import { Properties } from "./src/collections/Properties.ts";
@@ -27,20 +28,20 @@ export default buildConfig({
     components: {
       views: {
         dashboard: {
-          Component: "/components/admin/PayloadDashboard#PayloadDashboard",
+          Component: "/features/admin/PayloadDashboard#PayloadDashboard",
         },
       },
     },
     meta: {
-      titleSuffix: " — Temer Properties",
+      titleSuffix: ` — ${siteConfig.name}`,
     },
   },
   collections: [Users, Media, Properties, Leads, ListingReports],
   editor: lexicalEditor(),
   globals: [SalespersonProfile, SiteContent],
   localization: {
-    locales: ["en", "am"],
-    defaultLocale: "en",
+    locales: siteConfig.locales.map((locale) => locale.code),
+    defaultLocale: siteConfig.locales[0].code,
     fallback: true,
   },
   secret: secret || "local-development-only-secret",

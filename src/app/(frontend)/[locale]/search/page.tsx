@@ -1,40 +1,35 @@
-import { Catalog } from "@/components/catalog/Catalog";
+import type { Metadata } from "next";
 import { PageBanner } from "@/components/shared/PageBanner";
+import { Catalog } from "@/features/catalog/Catalog";
+import { filtersFromQuery } from "@/features/catalog/filters";
+import { getCompanyProfile } from "@/features/content/repository";
+import { listProperties } from "@/features/properties/repository";
+import { pageMetadata } from "@/features/seo/metadata";
+import { requireLanguage } from "@/features/site/locale";
 import { dictionary } from "@/i18n";
-import { requireLanguage } from "@/lib/server-locale";
-import { listProperties } from "@/lib/property-repository";
-import { getCompanyProfile } from "@/lib/content-repository";
-import type { ListingFilters } from "@/lib/site";
 
-type SearchParams = Record<string, string | string[] | undefined>;
-
-export default async function SearchPage({
-  params,
-  searchParams,
-}: {
+type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<SearchParams>;
-}) {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const locale = requireLanguage((await params).locale);
+  const t = dictionary(locale);
+  // Filtered result pages are endless near-duplicates, so only the bare search page is indexed.
+  const index = Object.keys(await searchParams).length === 0;
+  return pageMetadata({ locale, path: "search", title: t.searchResults, description: t.searchResultsIntro, index });
+}
+
+export default async function SearchRoute({ params, searchParams }: Props) {
   const [{ locale: localeParam }, query] = await Promise.all([params, searchParams]);
   const locale = requireLanguage(localeParam);
   const t = dictionary(locale);
-  const value = (key: keyof ListingFilters) => {
-    const searchValue = query[key];
-    return Array.isArray(searchValue) ? searchValue[0] || "" : searchValue || "";
-  };
-  const filters: ListingFilters = {
-    location: value("location"),
-    category: value("category"),
-    type: value("type"),
-    bedrooms: value("bedrooms"),
-    bathrooms: value("bathrooms"),
-    size: value("size"),
-    min: value("min"),
-    max: value("max"),
-    amenities: value("amenities"),
-  };
+  const filters = filtersFromQuery((key) => {
+    const value = query[key];
+    return (Array.isArray(value) ? value[0] : value) || "";
+  });
   const [properties, companyProfile] = await Promise.all([listProperties(locale), getCompanyProfile(locale)]);
-
   return (
     <>
       <PageBanner
