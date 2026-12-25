@@ -22,7 +22,7 @@ export const companyProfileAm = {
 
 export const siteContent = {
   en: {
-    homeTitle: "Find a place that feels like home",
+    homeTitle: "Make your next move with us",
     homeCopy: "Explore properties listed by Temer Properties across Addis Ababa.",
     aboutTitle: "Thoughtful guidance for your next move",
     aboutCopy: "A local property team helping people make confident decisions in Addis Ababa.",

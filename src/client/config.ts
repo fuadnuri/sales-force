@@ -10,7 +10,19 @@ export const siteConfig = {
   tagline: "Ethiopian Real Estate",
   description:
     "Explore residential apartments and commercial properties for sale and rent from Temer Properties in Addis Ababa, Ethiopia.",
-  logo: { initials: "TP", subtitle: "REAL ESTATE" },
+  /** `src` is an image under public/; while empty, a text mark built from the initials is shown. */
+  logo: { src: "" as string, width: 0, height: 0, initials: "TP", subtitle: "PROPERTIES" },
+  /** Short call-center number; leave empty to hide it. */
+  hotline: "6033" as string,
+  social: [
+    { label: "Facebook", url: "https://www.facebook.com/temerproperties" },
+    { label: "YouTube", url: "https://www.youtube.com/@TemerProperties" },
+    { label: "Instagram", url: "https://www.instagram.com/temerproperties" },
+    { label: "TikTok", url: "https://www.tiktok.com/@temer_properties" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/company/temer-realestate/" },
+    { label: "Telegram", url: "https://t.me/temer_properties" },
+    { label: "X", url: "https://x.com/TemerProperties" },
+  ],
 
   /** The first locale is the default. To add one, also add src/i18n/<code>.ts and ./copy/<code>.ts. */
   locales: [
@@ -32,19 +44,22 @@ export const siteConfig = {
   address: { locality: "Addis Ababa", country: "ET" },
 
   theme: {
-    primary: "#0f172a",
-    primaryHover: "#1e293b",
-    secondary: "#334155",
-    accent: "#c89b3c",
-    accentHover: "#d6ad59",
-    accentStrong: "#735719",
-    accentSoft: "#f9f3e3",
-    /** Home page logo and hero number. */
-    highlight: "#16a34a",
+    primary: "#2d3e1e",
+    primaryHover: "#3f5529",
+    secondary: "#4a5a38",
+    accent: "#84a441",
+    accentHover: "#6da042",
+    /** Darker accent for small text on white. */
+    accentStrong: "#5c742c",
+    accentSoft: "#f1f5e9",
+    highlight: "#84a441",
+    button: "#84a441",
+    footer: "#84a441",
   },
 
   images: {
     fallback: "/images/exterior.svg",
+    hero: "/images/hero-apartments.svg",
     about: "/images/exterior.svg",
     apartments: "/images/living.svg",
     commercial: "/images/plan.svg",

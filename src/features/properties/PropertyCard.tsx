@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { dictionary, type Language } from "@/i18n";
-import { whatsappHref } from "@/features/site/paths";
+import { phoneHref, whatsappHref } from "@/features/site/paths";
 import { propertyPath, propertyPrice, propertyStatusLabel } from "@/features/properties/format";
 import type { CompanyProfile } from "@/features/content/types";
 import type { Property } from "@/features/properties/types";
@@ -20,7 +20,7 @@ export function PropertyCard({
 }) {
   const t = dictionary(locale);
   const detailPath = propertyPath(locale, property);
-  const phone = whatsappHref(companyProfile.whatsapp, `${t.quickInquiryMessage}: ${property.title}`);
+  const quickInquiry = whatsappHref(companyProfile.whatsapp, `${t.quickInquiryMessage}: ${property.title}`);
   const size = property.specs.sizeSqm === null
     ? property.sourceAreaLabel || t.notPublished
     : `${property.specs.sizeSqm} ${t.sizeUnit}`;
@@ -57,9 +57,10 @@ export function PropertyCard({
           <span><span className="fact-icon" aria-hidden="true">◉</span>{property.specs.bathrooms || t.notApplicable} {t.bathrooms.toLowerCase()}</span>
           <span><span className="fact-icon" aria-hidden="true">↔</span>{size}</span>
         </div>
-        <div className="property-card-actions">
-          <Link className="card-link" href={detailPath}>{t.viewDetails}<span aria-hidden="true">↗</span></Link>
-          <a className="quick-inquiry" href={phone} target="_blank" rel="noopener noreferrer">{t.quickInquiry}<span aria-hidden="true">↗</span></a>
+        <div className="card-actions">
+          <a href={phoneHref(companyProfile.phone)}>{t.callShort}</a>
+          <Link href={`${detailPath}#request-viewing`}>{t.bookTour}</Link>
+          <a href={quickInquiry} target="_blank" rel="noopener noreferrer">{t.whatsapp}</a>
         </div>
       </div>
     </article>

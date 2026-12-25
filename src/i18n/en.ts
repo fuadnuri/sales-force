@@ -230,6 +230,10 @@ export const en = {
   backHome: "Back to home",
   skipToContent: "Skip to content",
   generalInquiry: "General inquiry",
+  saleLabel: "For Sale",
+  rentLabel: "For Rent",
+  bookTour: "Book a tour",
+  hotline: "Hotline",
 };
 
 export type UiStrings = typeof en;

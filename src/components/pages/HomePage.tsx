@@ -1,7 +1,8 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { dictionary, type Language } from "@/i18n";
 import { siteConfig } from "@/client/config";
-import { localizedPath, phoneHref, whatsappHref } from "@/features/site/paths";
+import { localizedPath, phoneHref } from "@/features/site/paths";
 import { AdvisorStrip } from "@/components/shared/AdvisorStrip";
 import { PropertyCard } from "@/features/properties/PropertyCard";
 import { SearchForm } from "@/features/catalog/SearchForm";
@@ -29,32 +30,19 @@ export function HomePage({
     { title: t.commercialAndLand, type: "commercial-land", image: siteConfig.images.commercial, count: properties.filter((property) => ["commercial", "land"].includes(property.type)).length },
     { title: t.allProperties, type: "all", image: siteConfig.images.all, count: properties.length },
   ];
-  const phoneLink = phoneHref(companyProfile.phone);
-  const whatsappLink = whatsappHref(companyProfile.whatsapp);
 
   return (
     <>
-      <section className="hero hero-home">
-        <div className="hero-backdrop" aria-hidden="true" />
-        <div className="hero-inner">
-          <div className="hero-property-label">
-            <div className="hero-copy">
-              <p className="eyebrow"><span className="eyebrow-line" />{t.heroEyebrow}</p>
-              <h1>{content.title}</h1>
-              <p className="hero-description">{content.body}</p>
-              <Link className="hero-secondary-link" href={localizedPath(locale, "sale")}>{t.exploreProperties}<span aria-hidden="true">→</span></Link>
-            </div>
-            <span className="hero-property-index" aria-hidden="true">01</span>
-          </div>
-          <div className="hero-contact-actions" aria-label={t.propertyActions}>
-            <a className="button button-call" href={phoneLink}>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4.5h3l2 4.7-2 1.3a14 14 0 0 0 5.5 5.5l1.3-2 4.7 2v3c0 .8-.7 1.5-1.5 1.5A14.5 14.5 0 0 1 3.5 6c0-.8.7-1.5 1.5-1.5Z" /></svg>
-              {t.call}
-            </a>
-            <a className="button button-whatsapp" href={whatsappLink} target="_blank" rel="noopener noreferrer">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.8 7l-4.2 1 1-4.1A8 8 0 1 1 20 11.5Z" /><path d="M9 8.5c.3-.5.6-.5.9-.5l.7 1.7-.7.8a6 6 0 0 0 2.7 2.7l.8-.7 1.7.7c0 .3 0 .6-.5.9-.4.3-1 .4-1.5.2-2.4-.8-4.2-2.6-5-5-.2-.5-.1-1.1.2-1.5Z" /></svg>
-              {t.whatsapp}
-            </a>
+      <section className="hero-brand" style={{ "--hero-image": `url("${siteConfig.images.hero}")` } as CSSProperties}>
+        <div>
+          <h1>
+            <span className="hero-kicker">{content.title}</span>
+            <span className="hero-title">{t.brand}</span>
+          </h1>
+          <p className="hero-description">{content.body}</p>
+          <div className="hero-buttons">
+            {siteConfig.hotline && <a href={phoneHref(siteConfig.hotline)}>{t.hotline} - {siteConfig.hotline}</a>}
+            <a href={phoneHref(companyProfile.phone)}>{companyProfile.phone}</a>
           </div>
         </div>
       </section>

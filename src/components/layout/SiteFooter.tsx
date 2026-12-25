@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { dictionary, type Language } from "@/i18n";
 import { siteConfig } from "@/client/config";
+import { Brand } from "@/components/layout/Brand";
 import { localizedPath, phoneHref, whatsappHref } from "@/features/site/paths";
 import type { CompanyProfile } from "@/features/content/types";
 
@@ -14,11 +15,14 @@ export function SiteFooter({ locale, companyProfile }: { locale: Language; compa
       <div className="footer-main">
         <div className="footer-about">
           <Link className="brand footer-brand" href={localizedPath(locale)}>
-            <span className="brand-mark" aria-hidden="true">{siteConfig.logo.initials}</span>
-            <span className="brand-name">{t.brand}<small>{siteConfig.logo.subtitle}</small></span>
+            <Brand name={t.brand} />
           </Link>
           <p>{t.footerText}</p>
           <a className="footer-contact-link" href={phoneLink}>{companyProfile.phone}</a>
+          {siteConfig.hotline && <a className="footer-contact-link" href={phoneHref(siteConfig.hotline)}> · {t.hotline} {siteConfig.hotline}</a>}
+          <div className="footer-social">
+            {siteConfig.social.map(({ label, url }) => <a key={label} className="footer-contact-link" href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+          </div>
         </div>
         <div>
           <h2>{t.explore}</h2>

@@ -225,4 +225,8 @@ export const am: Partial<UiStrings> = {
   backHome: "ወደ መነሻ ተመለስ",
   skipToContent: "ወደ ዋናው ይዘት ይሂዱ",
   generalInquiry: "አጠቃላይ ጥያቄ",
+  saleLabel: "ለሽያጭ",
+  rentLabel: "ለኪራይ",
+  bookTour: "ጉብኝት ያስይዙ",
+  hotline: "የስልክ መስመር",
 };

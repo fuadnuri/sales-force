@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "../../global.css";
 import "@/styles/index.css";
 import { siteConfig } from "@/client/config";
+import { fontClasses } from "@/client/fonts";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -35,7 +36,7 @@ export default async function LocaleLayout({
   const companyProfile = await getCompanyProfile(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={fontClasses}>
       <body>
         <style>{themeCss}</style>
         <JsonLd data={organizationSchema(companyProfile)} />
